@@ -1,0 +1,103 @@
+export const v1Projects = [
+  {
+    id: "siklab",
+    name: "SIKLAB",
+    poster: "/images/siklab-poster.png",
+    category: "Game Development",
+    status: "Capstone Project",
+    organization: "National University – Dasmariñas",
+    summary: "An educational adventure game that brings Philippine history and culture to life through interactive gameplay.",
+    caseStudyIntro: "This section covers the project's background, technical contributions, and development experience.",
+    title: "SIKLAB: An Interactive Adventure Game for Learning Philippine History and Culture Supported by Augmented Reality Experiences",
+    date: "2025 – Present",
+    role: "Game Developer & Integration Lead",
+    roleSummary: "My role focused on gameplay development, player interactions, and bringing together the different parts of the game created by our team. Throughout development, I worked on both individual gameplay features and the overall functionality of the game.",
+    details: [
+      ["messages-square", "NPC & Dialogue Implementation", "Implemented conversations between the player and NPCs throughout the game, supporting storytelling and player progression."],
+      ["code", "Player Mechanics & Gameplay Features", "Implemented player movement, interactions with characters and selected game elements, and the game's settings menu."],
+      ["panels-top-left", "Chapter 1 & Minigame Development", "Developed Chapter 1's gameplay features, including Patintero and the scavenger hunt game with its accompanying educational quiz."],
+      ["layers", "Game & Chapter Integration", [
+        "Integrated Chapters 2 and 3, along with the remaining minigames and gameplay components developed by my teammates, into the main Unity project.",
+        "This involved connecting separately developed scenes, implementing loading screens and chapter transitions, and resolving issues that arose during integration. The process brought our individual contributions together, allowing players to progress through the different chapters and activities as one continuous gameplay experience.",
+      ]],
+      ["bug", "Testing & Game Refinement", "Conducted manual gameplay testing, resolved bugs, and improved existing gameplay features, environments, and interactions."],
+      ["image", "Website Refinement", "Assisted in finalizing the official SIKLAB website and improving its responsiveness across different screen sizes."],
+    ],
+    teamIntro: "SIKLAB was a collaborative effort shaped by the different skills, ideas, and contributions of our four-member team.",
+    teamAreas: [
+      ["gamepad-2", "Game Development", "Development tasks were distributed among team members, covering chapters, minigames, environments, and gameplay assets."],
+      ["database", "Database & AR Development", "Teammates worked on the game's database and augmented reality functionality, supporting SIKLAB's technical and interactive features."],
+      ["palette", "Art & Creative Development", "Teammates contributed to the game's creative direction through character design, storyboarding, visual design, background music, and trailer editing, helping shape SIKLAB's overall identity and atmosphere."],
+      ["file-text", "Research & Documentation", "Teammates conducted academic research, prepared the manuscript, and maintained supporting project documentation."],
+      ["book-open", "Historical Research & Interviews", "Teammates consulted historians and gathered historical insights to support the game's educational content."],
+      ["clipboard-list", "Project Management", "Teammates coordinated responsibilities, deliverables, and project progress throughout the capstone journey."],
+    ],
+    tags: ["Unity", "C#", "Game Development", "Game Integration", "Team Collaboration"],
+    url: "https://larongsiklab.com",
+    caseStudy: [
+      { id: "overview", title: "Project Overview", paragraphs: [
+        "SIKLAB is a collaborative 3D educational adventure game developed as our undergraduate capstone. It combines historical-fiction storytelling, traditional Filipino minigames, and augmented reality experiences to encourage engagement with Philippine history and culture.",
+      ] },
+      { id: "purpose", title: "Purpose & Objectives", heading: "Turning a shared interest into a meaningful learning experience.", paragraphs: [
+        "The concept behind SIKLAB emerged from our team's recognition of gaps in our own knowledge of Philippine history and culture. Inspired by our shared interest in gaming, we explored how interactive experiences could make learning about history and culture more engaging.",
+      ] },
+      { id: "role", title: "My Role & Responsibilities", heading: "Game Developer & Integration Lead", textKeys: ["roleSummary"] },
+      { id: "technical", title: "Technical Contributions", items: "details", layout: "editorial", showItemIcons: true },
+      { id: "collaboration", title: "Team Collaboration", heading: "Built together, not alone.", textKeys: ["teamIntro"], items: "teamAreas", layout: "collaboration", showItemIcons: true },
+      { id: "outcome", title: "Project Outcome", paragraphs: [
+        "The different gameplay components, chapters, and supporting features were integrated into a single game. An official website was also developed as part of the project.",
+      ] },
+      { id: "reflection", title: "Challenges & Personal Reflection", mindset: {
+        quote: "“One step at a time.”",
+        caption: "A mindset that guided me throughout development.",
+        paragraphs: [
+          "Throughout development, I learned that not every task or problem needed to be addressed at once. I focused on the most important tasks, broke down complex problems into smaller steps, and gradually worked through the remaining improvements.",
+          "This approach helped me maintain steady progress throughout the development process.",
+        ],
+      }, reflectionParagraphs: [
+        "Beyond technical development, SIKLAB taught me the importance of communication, patience, adaptability, accountability, and teamwork.",
+        "Our journey had its challenges, but I am grateful for the experiences we shared and the lessons we learned along the way. Each member contributed something valuable to the project, and I appreciate everyone who helped make it possible.",
+        "SIKLAB is an accomplishment that belongs to the entire team.",
+      ] },
+    ],
+  },
+  {
+    id: "bellevue",
+    name: "ChronoVue",
+    subtitle: "Employee Attendance Monitoring System",
+    category: "Web Application",
+    date: "December 2026 – Present",
+    organization: "The Bellevue Manila",
+    status: "In Development — Frontend Prototype",
+    role: "MIS Programmer Intern — The Bellevue Manila",
+    summary: "An internal web application designed to streamline employee attendance recording and monitoring through QR-based identification and role-based staff interfaces.",
+    tags: ["React", "JavaScript", "Vite", "Tailwind CSS", "CSS", "React Router", "Lucide React", "jsQR"],
+    showcase: {
+      status: "In Development",
+      contributions: [
+        ["Frontend Development", "Developing responsive interfaces and reusable UI components."],
+        ["Application Functionality", "Implementing QR-based attendance workflows and simulated role-based access."],
+        ["Requirements & Documentation", "Documenting system requirements, workflows, and technical decisions."],
+        ["Prototype Testing", "Testing application functionality and refining workflows based on MIS feedback."],
+      ],
+      developmentStatus: "Currently in the frontend prototype phase, with further development and backend integration planned.",
+    },
+  },  {
+    id: "elsewhere",
+    name: "Elsewhere",
+    title: "Elsewhere — Personal Profile Website",
+    tagline: "A little more about me, beyond the usual.",
+    category: "Personal Website",
+    status: "Academic Project",
+    role: "Frontend Developer",
+    summary: "An academic React project featuring a personal gaming dashboard, with plans to expand beyond gaming into other interests and hobbies.",
+    tags: ["React", "JavaScript", "JSX", "PropTypes"],
+    url: "https://gryzor-profile.vercel.app/",
+    websiteLabel: "View Live Website",
+    background: [
+      "Originally developed as Gryzor Profile, Elsewhere began as a class assignment and was one of my first projects using React. It allowed me to practice reusable components, props, and PropTypes while building a website around my interest in gaming.",
+      "The website currently features a personal gaming dashboard with game collections, statistics, achievements, and recent activities. I plan to gradually expand it to include more of my personal interests and hobbies beyond gaming.",
+    ],
+  },
+
+];
