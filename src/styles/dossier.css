@@ -1,0 +1,37 @@
+.dossier-profile{display:grid;grid-template-columns:190px minmax(0,1fr);gap:40px;align-items:center;padding-top:69px;padding-bottom:62px;border-bottom:1px solid var(--border)}
+.ledger-section{scroll-margin-top:0}
+.dossier-portrait{display:grid;place-items:center;width:190px;height:190px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.dossier-portrait{overflow:hidden}
+.dossier-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.dossier-portrait .jc-lettermark{width:82px;height:82px;border-radius:12px;font-size:40px}
+.dossier-kicker,.background-heading{display:block;color:var(--muted);font:11px 'Geist Mono',monospace;letter-spacing:.07em;text-transform:uppercase}
+.dossier-kicker{margin-bottom:12px}
+.dossier-identity h1{margin:0;font-size:clamp(32px,3.5vw,44px);font-weight:600;letter-spacing:-.06em;line-height:1.12}
+.dossier-role{margin:10px 0 0;color:var(--text);font-size:19px;font-weight:500;line-height:1.3}
+.dossier-specialty{margin:3px 0 0;color:var(--secondary);font-size:15px}
+.dossier-facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:17px;color:var(--muted);font-size:12px}
+.dossier-facts span{display:inline-flex;align-items:center;gap:5px}
+.dossier-resume{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--text);font-size:12px;font-weight:600}
+.dossier-resume:hover{text-decoration:underline;text-underline-offset:4px}
+.dossier-identity .profile-social-links{margin-top:16px}
+.engineering-ledger{padding-top:0}
+.dossier-background{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.dossier-background>div{min-width:0}
+.dossier-background>div+div{padding-left:30px;border-left:1px solid var(--border)}
+.background-heading{margin-bottom:18px}
+.dossier-background .ledger-date{display:block;margin-bottom:7px}
+.dossier-background h3{margin:0 0 5px;font-size:17px;font-weight:600;letter-spacing:-.025em}
+.dossier-background strong{display:block;color:var(--text);font-size:13px;font-weight:500}
+.dossier-background p{margin:10px 0 0;color:var(--secondary);font-size:13px;line-height:1.65}
+.background-prior{margin-top:23px;padding-top:18px;border-top:1px solid var(--border)}
+.background-prior h4{margin:0;font-size:14px;font-weight:600}
+.background-prior p{margin-top:5px}
+.ledger-project{grid-template-columns:38px minmax(0,1fr) 20px;gap:16px}
+.dossier-project-icon{display:grid;place-items:center;width:34px;height:34px;margin-top:3px;border:1px solid var(--border);border-radius:7px;color:var(--secondary)}
+.ledger-project .project-number{display:block;margin-bottom:5px;padding:0;font-size:10px}
+.ledger-project h3{margin-bottom:5px}
+.ledger-project .project-classification{display:block;margin-top:10px}
+.minimal-nav nav a[aria-current=location]{color:var(--text)}
+.minimal-nav nav a[aria-current=location]::after{transform:scaleX(1)}
+@media(max-width:700px){.dossier-profile{grid-template-columns:110px minmax(0,1fr);gap:20px;padding-top:45px;padding-bottom:42px}.dossier-portrait{width:110px;height:110px}.dossier-portrait .jc-lettermark{width:62px;height:62px;font-size:30px}.dossier-identity h1{font-size:32px}.dossier-role{font-size:16px}.dossier-specialty{font-size:13px}.dossier-facts{font-size:11px}.dossier-background{grid-template-columns:1fr;gap:25px}.dossier-background>div+div{padding:23px 0 0;border-left:0;border-top:1px solid var(--border)}}
+@media(max-width:480px){.dossier-profile{grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:start;padding-top:32px;padding-bottom:34px}.dossier-portrait{width:78px;height:78px}.dossier-portrait .jc-lettermark{width:47px;height:47px;font-size:24px}.dossier-kicker{font-size:9px;margin-bottom:7px}.dossier-identity h1{font-size:27px}.dossier-role{font-size:14px;margin-top:6px}.dossier-specialty{font-size:12px}.dossier-facts{margin-top:11px}.dossier-facts span:nth-child(2){line-height:1.4}.dossier-identity .profile-social-links{margin-top:9px}.ledger-project{grid-template-columns:34px minmax(0,1fr) 18px;gap:10px}.dossier-project-icon{width:31px;height:31px}}

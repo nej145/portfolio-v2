@@ -1,6 +1,6 @@
-# Jennifer Leigh Chio — Portfolio V2
+# Jennifer Leigh S. Chio — Portfolio V2
 
-An experimental, responsive personal portfolio built with React and Vite. It brings together an editorial layout, a diagnostic dashboard motif, and an interactive monochrome Rubik's cube.
+A React and Vite portfolio with a monochrome blueprint layout, a rotatable 3D Rubik's Cube, dedicated project case studies, and a categorized technology directory. Geist and Geist Mono are self-hosted.
 
 ## Run locally
 
@@ -9,41 +9,31 @@ npm install
 npm run dev
 ```
 
-For a production check:
+Checks:
 
 ```bash
 npm run lint
 npm run build
-npm run preview
 ```
 
-## Stack
+## Content and routes
 
-- React 19 and Vite 8
-- JavaScript
-- Tailwind CSS 4 through the Vite plugin for layout utilities and theme tokens, with custom CSS for the visual system and complex illustrations
-- Lucide React for interface icons
-- Framer Motion for section entrances
-- Three.js, React Three Fiber, and Drei for the hero cube
+- `/` — profile, current role, education, about, projects, tools preview, seminars, and contact
+- `/projects/siklab`, `/projects/chronovue`, `/projects/elsewhere` — documentation-style case studies
+- `/technologies` — all 33 technologies, grouped by category
 
-## Structure
+The cube is lazy-loaded and rotates by dragging. It uses a static illustration if WebGL is unavailable. The technology records and descriptions remain in `src/data/technologyLibrary.js`, even though the directory displays only logos and names.
 
-- `src/data/content.js` — profile, navigation, skills, projects, and journey data
-- `src/sections/` — page sections
-- `src/components/layout/` — header, footer, and scroll progress
-- `src/components/ui/` — shared reveal, heading, cube illustration, and project preview components
-- `src/components/three/` — interactive cube and lightweight visual fallback
-- `src/hooks/` — reduced motion detection
-- `src/styles/site.css` — layout, responsive rules, and visual system
+Portfolio V1 in `../JenniferChio` remains read-only. Its migrated content and copied assets live in this project. The owner supplied the GitHub and LinkedIn URLs. No résumé, certificate files, or published blog articles were available, so the site has no fabricated links or empty sections.
 
-## Personalize
+## Key files
 
-Edit `src/data/content.js` to add verified projects and fill in `email`, `github`, `linkedin`, and `resume`. Empty contact fields display as “to be added” instead of opening broken links. Add a resume file to `public/documents/` and use a path such as `/documents/resume.pdf`.
-
-The project imagery is CSS artwork labeled as illustrative. Replace it with approved screenshots when available. ChronoVue is described only at a public, high level; no hotel data or internal system details are included.
-
-The 3D scene falls back to a CSS cube on screens 600px wide or narrower, for reduced motion preferences, or when WebGL is unavailable. Animations are suppressed for reduced motion. The site uses semantic sections, keyboard focus states, and a skip link.
-
-## Portfolio V1 migration
-
-Content and artwork were copied from the read-only `../JenniferChio` project. `src/data/v1Projects.js` retains the original project narratives and seven-part SIKLAB case study. The redesigned project dialog presents those sections, the ChronoVue prototype showcase, and Elsewhere background. V1 supplied email, phone, Facebook, SIKLAB website, and Elsewhere website links; it did not supply GitHub, LinkedIn, a resume, blog articles, or a portrait photograph. The `JC.png` source asset is a logo, not a portrait, so it was not used. No files in V1 were modified.
+- `src/pages/HomePage.jsx` — blueprint homepage
+- `src/sections/BlueprintHero.jsx` — profile and cube hero
+- `src/components/three/RubiksCube.jsx` — rotatable 3D cube
+- `src/sections/ExperienceEducation.jsx` — chronological records
+- `src/pages/CaseStudyPage.jsx` — project case studies
+- `src/pages/TechnologiesPage.jsx` — technology directory
+- `src/styles/blueprint.css` — blueprint theme and layout
+- `src/data/content.js` — profile, projects, and seminars
+- `src/data/technologyLibrary.js` — technology categories and entries

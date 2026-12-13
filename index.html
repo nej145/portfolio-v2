@@ -4,6 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080808" />
+    <script>
+      (() => {
+        let preference = 'system'
+        try { preference = localStorage.getItem('portfolio-theme') || 'system' } catch { /* Storage may be unavailable. */ }
+        const theme = preference === 'dark' || preference === 'light'
+          ? preference
+          : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
     <meta name="description" content="Jennifer Leigh S. Chio — IT student building digital experiences through software development and quality-focused problem solving." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Jennifer Leigh S. Chio — Software Development & Quality Assurance</title>
