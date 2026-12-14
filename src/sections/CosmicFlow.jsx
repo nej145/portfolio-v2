@@ -69,8 +69,8 @@ export default function CosmicFlow() {
       themeBlend += (targetTheme - themeBlend) * Math.min(1, delta * 4.6)
       cursor.vx *= Math.exp(-delta * 8)
       cursor.vy *= Math.exp(-delta * 8)
-      const color = Math.round(224 - themeBlend * 154)
-      const opacity = 1 - themeBlend * .28
+      const color = Math.round(224 - themeBlend * 164)
+      const opacity = 1 - themeBlend * .15
       for (const particle of particles) {
         const depth = particle.depth
         if (delta && !reducedQuery.matches) {

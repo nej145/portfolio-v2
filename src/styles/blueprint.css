@@ -93,3 +93,32 @@
 @media(hover:none),(pointer:coarse){.blueprint-hero:after{display:none}.blueprint-cube-bay{will-change:auto}}
 
 @media(prefers-reduced-motion:reduce){.directory-groups{animation:none}.directory-tab{transition:none}}
+
+/* Shared motion values and theme colors. */
+@property --bg{syntax:'<color>';inherits:true;initial-value:#161616}
+@property --bg2{syntax:'<color>';inherits:true;initial-value:#1b1b1b}
+@property --surface{syntax:'<color>';inherits:true;initial-value:#202020}
+@property --raised{syntax:'<color>';inherits:true;initial-value:#2a2a2a}
+@property --border{syntax:'<color>';inherits:true;initial-value:#414141}
+@property --text{syntax:'<color>';inherits:true;initial-value:#f2f2f2}
+@property --secondary{syntax:'<color>';inherits:true;initial-value:#b5b5b5}
+@property --muted{syntax:'<color>';inherits:true;initial-value:#929292}
+:root{--motion-hover:200ms;--motion-indicator:250ms;--motion-header:300ms;--motion-page:300ms;--motion-reveal:500ms;--motion-theme:500ms;transition:--bg var(--motion-theme),--bg2 var(--motion-theme),--surface var(--motion-theme),--raised var(--motion-theme),--border var(--motion-theme),--text var(--motion-theme),--secondary var(--motion-theme),--muted var(--motion-theme)}
+.blueprint-hero:after{background:radial-gradient(ellipse 33% 45% at var(--spot-x) var(--spot-y),color-mix(in srgb,var(--text) 6%,transparent),transparent 78%)}
+[data-theme="light"] .blueprint-hero:after{background:radial-gradient(ellipse 33% 45% at var(--spot-x) var(--spot-y),color-mix(in srgb,var(--text) 6%,transparent),transparent 78%)}
+.blueprint-cube-bay:after,[data-theme="light"] .blueprint-cube-bay:after{background:radial-gradient(ellipse,color-mix(in srgb,var(--text) 9%,transparent),transparent 75%)}
+.minimal-nav,[data-theme="light"] .minimal-nav{background:transparent;border-color:transparent;backdrop-filter:none;transition:background-color var(--motion-header) ease,backdrop-filter var(--motion-header) ease,border-color var(--motion-header) ease}
+.minimal-nav.is-scrolled{background:rgba(22,22,22,.72);border-color:color-mix(in srgb,var(--border) 52%,transparent);backdrop-filter:blur(16px)}
+[data-theme="light"] .minimal-nav.is-scrolled{background:rgba(246,246,244,.76);border-color:color-mix(in srgb,var(--border) 52%,transparent)}
+.theme-segment{position:relative;display:grid;grid-template-columns:32px 32px;gap:2px;padding:3px;border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.theme-segment-indicator{position:absolute;top:3px;left:3px;width:32px;height:32px;border-radius:50%;background:var(--raised);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--border) 48%,transparent);transform:translateX(0);transition:transform var(--motion-indicator) ease,background-color var(--motion-theme) ease}
+.theme-segment[data-theme="dark"] .theme-segment-indicator{transform:translateX(34px)}
+.minimal-nav .theme-segment button{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;transition:color var(--motion-hover) ease}
+.minimal-nav .theme-segment button[aria-pressed="true"]{color:var(--text)}
+.minimal-nav .theme-segment button:hover{color:var(--text)}
+.minimal-nav .theme-segment button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.scroll-progress{height:2px;background:var(--text)}
+.editorial-case .case-sidebar a,.editorial-case .case-mobile-links a{transition:color var(--motion-indicator) ease,border-color var(--motion-indicator) ease,background-color var(--motion-indicator) ease}
+.scroll-reveal{opacity:0;transform:translateY(15px);transition:opacity var(--motion-reveal) ease-out var(--reveal-delay,0ms),transform var(--motion-reveal) cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms)}
+.scroll-reveal.is-revealed{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){:root{transition:none}.scroll-reveal{opacity:1;transform:none;transition:none}.theme-segment-indicator,.minimal-nav,.editorial-case .case-sidebar a,.editorial-case .case-mobile-links a{transition:none}}

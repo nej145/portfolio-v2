@@ -1,23 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, Monitor, Moon, Sun, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { profile } from '../../data/content'
 
 const links = [['Home', 'home'], ['About', 'about'], ['Projects', 'projects'], ['Contact', 'contact']]
-const themes = ['dark', 'light', 'system']
-const icons = { dark: Moon, light: Sun, system: Monitor }
-
-function savedTheme() {
-  try { const value = localStorage.getItem('portfolio-theme'); return themes.includes(value) ? value : 'system' }
-  catch { return 'system' }
+function initialTheme() {
+  try {
+    const value = localStorage.getItem('portfolio-theme')
+    if (value === 'dark' || value === 'light') return value
+  } catch { /* Storage may be unavailable. */ }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 export default function Header() {
   const [open, setOpen] = useState(false)
-  const [theme, setTheme] = useState(savedTheme)
+  const [theme, setTheme] = useState(initialTheme)
   const [active, setActive] = useState('Home')
   const [scrolled, setScrolled] = useState(false)
   const navigation = useRef(null)
-  const Icon = icons[theme]
 
   useEffect(() => {
     if (window.location.pathname !== '/') return
@@ -65,17 +64,22 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const apply = () => {
-      const resolved = theme === 'system' ? (media.matches ? 'dark' : 'light') : theme
-      document.documentElement.dataset.theme = resolved
-      document.documentElement.style.colorScheme = resolved
-    }
-    apply()
-    media.addEventListener('change', apply)
-    try { localStorage.setItem('portfolio-theme', theme) } catch { /* Storage may be unavailable. */ }
-    return () => media.removeEventListener('change', apply)
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
   }, [theme])
+
+  const chooseTheme = next => {
+    setTheme(next)
+    try { localStorage.setItem('portfolio-theme', next) } catch { /* Storage may be unavailable. */ }
+  }
+
+  const themeKeys = event => {
+    const next = event.key === 'ArrowLeft' || event.key === 'Home' ? 'light' : event.key === 'ArrowRight' || event.key === 'End' ? 'dark' : null
+    if (!next) return
+    event.preventDefault()
+    chooseTheme(next)
+    event.currentTarget.querySelector(`[data-value="${next}"]`)?.focus()
+  }
 
   const chooseSection = (event, label, id) => {
     setOpen(false)
@@ -104,5 +108,5 @@ export default function Header() {
     requestAnimationFrame(check)
   }
 
-  return <header className={`site-header minimal-nav${scrolled ? ' is-scrolled' : ''}`}><div className="container nav-row"><a className="wordmark" href="/" aria-label={`${profile.name}, home`}><span className="editorial-wordmark">JC.</span></a><nav className={open ? 'is-open' : ''} aria-label="Primary navigation">{links.map(([label, id]) => <a key={label} href={`/#${id}`} aria-current={window.location.pathname === '/' && active === label ? 'location' : undefined} onClick={event => chooseSection(event, label, id)}>{label}</a>)}</nav><div className="header-actions"><label className="theme-control"><Icon size={16} aria-hidden="true"/><span className="sr-only">Display theme</span><select aria-label="Display theme" value={theme} onChange={event => setTheme(event.target.value)}><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></label><button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? <X size={21}/> : <Menu size={21}/>}</button></div></div></header>
+  return <header className={`site-header minimal-nav${scrolled ? ' is-scrolled' : ''}`}><div className="container nav-row"><a className="wordmark" href="/" aria-label={`${profile.name}, home`}><span className="editorial-wordmark">JC.</span></a><nav className={open ? 'is-open' : ''} aria-label="Primary navigation">{links.map(([label, id]) => <a key={label} href={`/#${id}`} aria-current={window.location.pathname === '/' && active === label ? 'location' : undefined} onClick={event => chooseSection(event, label, id)}>{label}</a>)}</nav><div className="header-actions"><div className="theme-segment" role="group" aria-label="Display theme" data-theme={theme} onKeyDown={themeKeys}><span className="theme-segment-indicator" aria-hidden="true"/><button type="button" data-value="light" aria-label="Light mode" title="Light mode" aria-pressed={theme === 'light'} onClick={() => chooseTheme('light')}><Sun size={16} aria-hidden="true"/></button><button type="button" data-value="dark" aria-label="Dark mode" title="Dark mode" aria-pressed={theme === 'dark'} onClick={() => chooseTheme('dark')}><Moon size={16} aria-hidden="true"/></button></div><button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? <X size={21}/> : <Menu size={21}/>}</button></div></div></header>
 }

@@ -3,9 +3,9 @@ import { useLayoutEffect } from 'react'
 export default function ScrollReveal() {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
-    const sections = document.querySelectorAll('.engineering-ledger .ledger-section')
-    const items = document.querySelectorAll('.ledger-project, .ledger-tool-preview > div, .directory-item')
-    const elements = [...sections, ...items]
+    const groups = document.querySelectorAll('.engineering-ledger .ledger-section, .editorial-case .case-hero, .editorial-case .case-section, .blueprint-directory .directory-header, .blueprint-directory .directory-group, .site-footer')
+    const items = document.querySelectorAll('.ledger-project, .ledger-tool-preview > div, .directory-item, .contact-tile')
+    const elements = [...groups, ...items]
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return
@@ -15,7 +15,7 @@ export default function ScrollReveal() {
     }, { threshold: .05, rootMargin: '0px 0px -20px 0px' })
     elements.forEach((element, index) => {
       element.classList.add('scroll-reveal')
-      if (index >= sections.length) element.style.setProperty('--reveal-delay', `${index % 3 * 55}ms`)
+      if (index >= groups.length) element.style.setProperty('--reveal-delay', `${(index - groups.length) % 4 * 55}ms`)
       observer.observe(element)
     })
     return () => {
