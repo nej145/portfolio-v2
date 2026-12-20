@@ -3,12 +3,12 @@ import { v1Projects } from './v1Projects'
 export const profile = {
   name: 'Jennifer Leigh S. Chio', initials: 'JC',
   role: 'IT Student specializing in Mobile and Web Applications',
-  intro: 'An aspiring software developer currently gaining professional experience as an MIS Programmer Intern at The Bellevue Manila.',
+  intro: 'An IT student currently working as an MIS Programmer Intern at The Bellevue Manila, with interests in software development and the gaming industry.',
   email: 'chiojennifers@gmail.com', phone: '+639455108826',
   facebook: 'https://www.facebook.com/jenniferleigh.chio',
   github: 'https://github.com/derp145',
   linkedin: 'https://www.linkedin.com/in/jennifer-leigh-chio-48a43937b',
-  elsewhere: 'https://gryzor-profile.vercel.app/',
+  elsewhere: 'https://elsewhere-nej.vercel.app/',
   resume: '',
 }
 export const projects = v1Projects.map((item) => ({
@@ -24,6 +24,55 @@ export const journey = [
   { label: 'Dec 2026 — Present · Experience', title: 'MIS Programmer Intern', detail: 'Management Information Systems · The Bellevue Manila. Contributing to an internal attendance system and its frontend prototype.', details: ['Frontend development and reusable components', 'Requirements analysis and technical documentation', 'QR workflow and simulated access prototype testing', 'Preparing the prototype for MIS review and future backend integration'], projectId: 'eams' },
   { label: '2023 — Present · Education', title: 'BS Information Technology', detail: 'Mobile and Web Applications · National University – Dasmariñas. Fourth-year student.', details: ['SIKLAB capstone development in Unity and C#', 'Chapter 1 gameplay, Patintero, dialogue, and scene integration', 'Flutter and Dart through school coursework'], projectId: 'siklab' },
   { label: '2021 — 2023 · Education', title: 'Senior High School', detail: 'Information and Communications Technology strand · Samuel Christian College.' },
+]
+export const skillGroups = [
+  {
+    id: 'software-web',
+    title: 'Software & Web Development',
+    skills: [
+      'Software Development',
+      'Software Prototyping',
+      'Web Development',
+      'Frontend Development',
+      'Debugging',
+    ],
+  },
+  {
+    id: 'game-development',
+    title: 'Game Development',
+    skills: [
+      'Game Mechanics',
+      'Game Integration',
+      'Game Testing',
+    ],
+  },
+  {
+    id: 'engineering-practices',
+    title: 'Software Engineering Practices',
+    skills: [
+      'Requirements Gathering',
+      'Requirements Analysis',
+      'Technical Documentation',
+      'Manual Testing',
+      'Functional Testing',
+      'Version Control',
+      'Prompt Engineering',
+      'AI-Assisted Development',
+    ],
+  },
+  {
+    id: 'interpersonal',
+    title: 'Interpersonal Skills',
+    skills: [
+      'Teamwork',
+      'Communication',
+      'Stakeholder Communication',
+      'Adaptability',
+      'Attention to Detail',
+      'Time Management',
+      'Willingness to Learn',
+    ],
+  },
 ]
 export const seminars = [
   { title: 'From Coding to C-Suite', date: 'February 2025' },

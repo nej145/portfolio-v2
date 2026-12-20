@@ -18,7 +18,7 @@ npm run build
 
 ## Content and routes
 
-- `/` — profile, about, current role, education, projects, tools preview, seminars, and contact
+- `/` — profile, about, current role, education, projects, tools preview, skills & competencies, seminars, and contact
 - `/projects/siklab`, `/projects/eams`, `/projects/elsewhere` — documentation-style case studies
 - `/technologies` — all 33 technologies, grouped by category
 
@@ -32,6 +32,7 @@ Portfolio V1 in `../JenniferChio` remains read-only. Its migrated content and co
 - `src/sections/BlueprintHero.jsx` — profile and cube hero
 - `src/components/three/RubiksCube.jsx` — rotatable 3D cube
 - `src/sections/ExperienceEducation.jsx` — chronological records
+- `src/sections/SkillsCompetencies.jsx` — categorized skills and competencies grid
 - `src/pages/CaseStudyPage.jsx` — project case studies
 - `src/pages/TechnologiesPage.jsx` — technology directory
 - `src/styles/blueprint.css` — blueprint theme and layout

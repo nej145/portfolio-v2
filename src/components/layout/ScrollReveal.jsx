@@ -4,7 +4,7 @@ export default function ScrollReveal() {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
     const groups = document.querySelectorAll('.engineering-ledger .ledger-section, .editorial-case .case-hero, .editorial-case .case-section, .blueprint-directory .directory-header, .blueprint-directory .directory-group, .site-footer')
-    const items = document.querySelectorAll('.ledger-project, .ledger-tool-preview > div, .directory-item, .contact-tile')
+    const items = document.querySelectorAll('.ledger-project, .skill-group, .ledger-tool-preview > div, .directory-item, .contact-tile')
     const elements = [...groups, ...items]
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {

@@ -7,7 +7,7 @@ const contacts = [
   { label: 'GitHub', detail: '@derp145', href: profile.github, icon: '/technology-logos/github.svg', external: true },
   { label: 'LinkedIn', detail: 'Jennifer Leigh Chio', href: profile.linkedin, icon: '/social/linkedin.svg', external: true },
   { label: 'Facebook', detail: 'Jennifer Leigh Chio', href: profile.facebook, icon: '/social/facebook.svg', external: true },
-  { label: 'Elsewhere', detail: 'gryzor-profile.vercel.app', href: profile.elsewhere, Icon: Globe2, external: true },
+  { label: 'Elsewhere', detail: 'elsewhere-nej.vercel.app', href: profile.elsewhere, Icon: Globe2, external: true },
 ]
 
 function updateTileLight(event) {

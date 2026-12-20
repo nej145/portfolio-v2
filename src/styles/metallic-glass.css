@@ -687,6 +687,97 @@
 }
 
 /* ==========================================================================
+   Section Introductions & Skills & Competencies Editorial List
+   ========================================================================== */
+
+.ledger-section-intro {
+  max-width: 680px;
+  margin: 0 0 18px;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.ledger-section-intro + .ledger-seminars {
+  border-top: 1px solid var(--border);
+}
+
+.ledger-section-intro + .ledger-seminars > div:first-child {
+  padding-top: 14px;
+}
+
+.skills-categories {
+  border-top: 1px solid var(--border);
+}
+
+.skill-group {
+  padding: 20px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+.skill-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.skill-group-title {
+  margin: 0 0 11px;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 28px;
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  position: relative;
+  padding-left: 15px;
+  color: color-mix(in srgb, var(--text) 82%, var(--secondary));
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.skill-list li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.62em;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--secondary);
+}
+
+@media (max-width: 560px) {
+  .skill-group {
+    padding: 18px 0;
+  }
+
+  .skill-group-title {
+    font-size: 18px;
+  }
+
+  .skill-list {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .skill-list li {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================================================
    Project Icon Badges & Case Study Interactive Accents
    ========================================================================== */
 
