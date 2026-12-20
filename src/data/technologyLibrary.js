@@ -40,10 +40,10 @@ const docs = {
   'Git': 'https://git-scm.com/docs',
 }
 const projectTagAliases = { 'React.js': 'React', 'OpenAI Codex': 'Codex' }
-const projectLinks = { siklab: '/projects/siklab', bellevue: '/projects/chronovue', elsewhere: '/projects/elsewhere' }
+const projectLinks = { siklab: '/projects/siklab', eams: '/projects/eams', elsewhere: '/projects/elsewhere' }
 function relatedProjects(name) {
   const tag = projectTagAliases[name] || name
-  return v1Projects.filter(project => project.tags?.some(value => value.toLowerCase() === tag.toLowerCase())).map(project => ({ name: project.name, href: projectLinks[project.id] }))
+  return v1Projects.filter(project => project.tags?.some(value => value.toLowerCase() === tag.toLowerCase())).map(project => ({ name: project.shortName || project.name, href: projectLinks[project.id] }))
 }
 const fromCatalog = toolGroups.flatMap(group => group.tools.map(([name, description, icon]) => ({
   id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, description,

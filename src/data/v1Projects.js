@@ -11,7 +11,11 @@ export const v1Projects = [
     title: "SIKLAB: An Interactive Adventure Game for Learning Philippine History and Culture Supported by Augmented Reality Experiences",
     date: "2025 – Present",
     role: "Game Developer & Integration Lead",
-    roleSummary: "My role focused on gameplay development, player interactions, and bringing together the different parts of the game created by our team. Throughout development, I worked on both individual gameplay features and the overall functionality of the game.",
+    roleSummary: [
+      "My role focused on gameplay development, player interactions, and the integration of different components created by our team. I was responsible for developing individual gameplay features while ensuring that the different chapters, minigames, and supporting mechanics worked together within the main Unity project.",
+      "Beyond implementing gameplay features, my responsibilities included troubleshooting technical issues, conducting manual gameplay testing, and refining existing mechanics to maintain consistency throughout the game.",
+      "I also worked closely with my teammates to integrate their individual contributions, bringing together separately developed components into a cohesive gameplay experience.",
+    ],
     details: [
       ["messages-square", "NPC & Dialogue Implementation", "Implemented conversations between the player and NPCs throughout the game, supporting storytelling and player progression."],
       ["code", "Player Mechanics & Gameplay Features", "Implemented player movement, interactions with characters and selected game elements, and the game's settings menu."],
@@ -62,26 +66,39 @@ export const v1Projects = [
     ],
   },
   {
-    id: "bellevue",
-    name: "ChronoVue",
-    subtitle: "Employee Attendance Monitoring System",
+    id: "eams",
+    slug: "eams",
+    name: "Employee Attendance Monitoring System (EAMS)",
+    shortName: "EAMS",
+    title: "Employee Attendance Monitoring System",
     category: "Web Application",
     date: "December 2026 – Present",
     organization: "The Bellevue Manila",
     status: "In Development — Frontend Prototype",
     role: "MIS Programmer Intern — The Bellevue Manila",
-    summary: "An internal web application designed to streamline employee attendance recording and monitoring through QR-based identification and role-based staff interfaces.",
+    summary: "An internal web application focused on QR-based employee attendance recording and centralized attendance monitoring.",
     tags: ["React", "JavaScript", "Vite", "Tailwind CSS", "CSS", "React Router", "Lucide React", "jsQR"],
-    showcase: {
-      status: "In Development",
-      contributions: [
-        ["Frontend Development", "Developing responsive interfaces and reusable UI components."],
-        ["Application Functionality", "Implementing QR-based attendance workflows and simulated role-based access."],
-        ["Requirements & Documentation", "Documenting system requirements, workflows, and technical decisions."],
-        ["Prototype Testing", "Testing application functionality and refining workflows based on MIS feedback."],
-      ],
-      developmentStatus: "Currently in the frontend prototype phase, with further development and backend integration planned.",
-    },
+    details: [
+      ["panels-top-left", "Frontend Development", "Designed and developed responsive user interfaces, reusable components, and consistent navigation across different application workspaces."],
+      ["scan-qr-code", "Application Functionality", "Implemented prototype QR scanning, attendance monitoring interfaces, record filtering, and simulated role-based access."],
+      ["file-text", "Requirements & Documentation", "Prepared and maintained technical documentation covering project requirements, system workflows, design guidelines, and development decisions."],
+      ["clipboard-list", "Prototype Testing & Refinement", "Conducted functional testing using simulated data and refined application features based on requirements and departmental feedback."],
+      ["users", "Development Collaboration", "Participated in discussions with MIS personnel to clarify system requirements, evaluate proposed features, and prepare the frontend for future integration."],
+    ],
+    caseStudy: [
+      { id: "overview", title: "Project Overview", paragraphs: [
+        "The Employee Attendance Monitoring System is an ongoing internship project under the Management Information Systems (MIS) Department of The Bellevue Manila.",
+        "The project aims to streamline employee attendance recording and monitoring through a QR-based interface, organized attendance records, and role-based staff workspaces.",
+      ] },
+      { id: "contributions", title: "My Role & Contributions", paragraphs: [
+        "My responsibilities primarily involve frontend development, application prototyping, requirements documentation, and functional testing in coordination with the MIS Department.",
+      ], items: "details" },
+      { id: "status", title: "Current Progress", paragraphs: [
+        "The project is currently in the frontend prototype stage, with ongoing interface refinement, requirements validation, and preparation for backend integration.",
+        "Further development will be guided by departmental requirements and technical evaluation.",
+      ] },
+    ],
+    confidentialityNote: "Due to the internal nature of this project, detailed system information, source code, and application screenshots are not publicly disclosed.",
   },  {
     id: "elsewhere",
     name: "Elsewhere",

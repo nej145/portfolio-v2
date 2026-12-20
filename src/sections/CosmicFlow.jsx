@@ -21,8 +21,7 @@ export default function CosmicFlow() {
     let lastTime = 0
     let time = 0
     let scroll = 0
-    let themeBlend = document.documentElement.dataset.theme === 'light' ? 1 : 0
-    let targetTheme = themeBlend
+    let isLight = document.documentElement.dataset.theme === 'light' ? 1 : 0
     const cursor = { x: -1000, y: -1000, vx: 0, vy: 0, active: false }
 
     const populate = () => {
@@ -66,11 +65,10 @@ export default function CosmicFlow() {
     }
     const draw = delta => {
       context.clearRect(0, 0, width, height)
-      themeBlend += (targetTheme - themeBlend) * Math.min(1, delta * 4.6)
       cursor.vx *= Math.exp(-delta * 8)
       cursor.vy *= Math.exp(-delta * 8)
-      const color = Math.round(224 - themeBlend * 164)
-      const opacity = 1 - themeBlend * .15
+      const color = isLight ? 60 : 224
+      const opacity = isLight ? .85 : 1
       for (const particle of particles) {
         const depth = particle.depth
         if (delta && !reducedQuery.matches) {
@@ -116,7 +114,7 @@ export default function CosmicFlow() {
       lastTime = now
       time += delta
       draw(delta)
-      if (!reducedQuery.matches || Math.abs(targetTheme - themeBlend) > .005) frame = requestAnimationFrame(tick)
+      if (!reducedQuery.matches) frame = requestAnimationFrame(tick)
     }
     const start = () => { if (!frame && visible) { lastTime = 0; frame = requestAnimationFrame(tick) } }
     const onPointerMove = event => {
@@ -132,7 +130,7 @@ export default function CosmicFlow() {
     }
     const onPointerLeave = () => { cursor.active = false; cursor.vx = 0; cursor.vy = 0 }
     const onScroll = () => { scroll = Math.max(0, -hero.getBoundingClientRect().top) }
-    const onTheme = () => { targetTheme = document.documentElement.dataset.theme === 'light' ? 1 : 0; start() }
+    const onTheme = () => { isLight = document.documentElement.dataset.theme === 'light' ? 1 : 0; draw(0) }
     const onMotion = () => { if (reducedQuery.matches) { cancelAnimationFrame(frame); frame = 0; draw(0) } else start() }
     const observer = new IntersectionObserver(entries => {
       visible = entries[0]?.isIntersecting ?? true

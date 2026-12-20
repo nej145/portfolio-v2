@@ -18,8 +18,8 @@ npm run build
 
 ## Content and routes
 
-- `/` — profile, current role, education, about, projects, tools preview, seminars, and contact
-- `/projects/siklab`, `/projects/chronovue`, `/projects/elsewhere` — documentation-style case studies
+- `/` — profile, about, current role, education, projects, tools preview, seminars, and contact
+- `/projects/siklab`, `/projects/eams`, `/projects/elsewhere` — documentation-style case studies
 - `/technologies` — all 33 technologies, grouped by category
 
 The cube is lazy-loaded and rotates by dragging. It uses a static illustration if WebGL is unavailable. The technology records and descriptions remain in `src/data/technologyLibrary.js`, even though the directory displays only logos and names.

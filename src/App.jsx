@@ -14,6 +14,7 @@ import './styles/theme.css'
 import './styles/editorial.css'
 import './styles/dossier.css'
 import './styles/blueprint.css'
+import './styles/metallic-glass.css'
 
 function ProjectsRedirect(){
   useEffect(()=>{window.location.replace('/#projects')},[])

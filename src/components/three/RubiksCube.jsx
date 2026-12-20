@@ -20,7 +20,7 @@ const createPlan = () => {
     const available = Object.keys(axes).filter(axis => axis !== previousAxis)
     const axis = available[Math.floor(Math.random() * available.length)]
     previousAxis = axis
-    moves.push({ axis, layer: coordinates[Math.floor(Math.random() * 3)], direction: Math.random() < .5 ? -1 : 1, duration: randomBetween(.8, 1.2) })
+    moves.push({ axis, layer: coordinates[Math.floor(Math.random() * 3)], direction: Math.random() < .5 ? -1 : 1, duration: randomBetween(.38, .48) })
   }
   return [...moves, ...[...moves].reverse().map(move => ({ ...move, direction: -move.direction }))]
 }
@@ -84,27 +84,35 @@ function Cube({ reduced, visible }) {
   const nodes = useRef(new Map())
   const plan = useRef([])
   const activeMove = useRef(null)
-  const wait = useRef(4.5)
+  const wait = useRef(2.2)
   const interacting = useRef(false)
-  const theme = useRef(document.documentElement.dataset.theme === 'light' ? 1 : 0)
-  const blend = useRef(document.documentElement.dataset.theme === 'light' ? 1 : 0)
   const [dragging, setDragging] = useState(false)
   const { invalidate } = useThree()
 
+  const applyTheme = useCallback(value => {
+    bodyMaterial.color.copy(value ? lightBody : darkBody)
+    Object.keys(panels).forEach(side => panels[side].color.copy(value ? lightColors[side] : darkColors[side]))
+    if (keyLight.current) keyLight.current.intensity = 2.05 + value * .25
+    if (fillLight.current) fillLight.current.intensity = 1.15 + value * .25
+    if (ambient.current) ambient.current.intensity = .68 + value * .13
+  }, [])
+
   useEffect(() => {
-    const observer = new MutationObserver(() => {
-      theme.current = document.documentElement.dataset.theme === 'light' ? 1 : 0
-      if (reduced) { blend.current = theme.current; invalidate() }
-    })
+    const syncTheme = () => {
+      applyTheme(document.documentElement.dataset.theme === 'light' ? 1 : 0)
+      invalidate()
+    }
+    syncTheme()
+    const observer = new MutationObserver(syncTheme)
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     return () => observer.disconnect()
-  }, [invalidate, reduced])
+  }, [applyTheme, invalidate])
 
   useEffect(() => {
     if (!reduced || !activeMove.current) return
     settleMove(activeMove.current, nodes.current)
     activeMove.current = null
-    wait.current = plan.current.length ? randomBetween(3, 5) : 6
+    wait.current = plan.current.length ? randomBetween(2, 2.8) : randomBetween(2.4, 3)
     invalidate()
   }, [invalidate, reduced])
 
@@ -117,13 +125,6 @@ function Cube({ reduced, visible }) {
 
   useFrame((_, frameDelta) => {
     const delta = Math.min(frameDelta, .05)
-    blend.current += (theme.current - blend.current) * (1 - Math.exp(-delta * 5))
-    const value = blend.current
-    bodyMaterial.color.lerpColors(darkBody, lightBody, value)
-    Object.keys(panels).forEach(side => panels[side].color.lerpColors(darkColors[side], lightColors[side], value))
-    if (keyLight.current) keyLight.current.intensity = 2.05 + value * .25
-    if (fillLight.current) fillLight.current.intensity = 1.15 + value * .25
-    if (ambient.current) ambient.current.intensity = .68 + value * .13
     if (!group.current || !visible || reduced) return
 
     if (!interacting.current) {
@@ -135,7 +136,7 @@ function Cube({ reduced, visible }) {
     if (move) {
       move.elapsed = Math.min(move.duration, move.elapsed + delta)
       const progress = move.elapsed / move.duration
-      const eased = progress * progress * (3 - 2 * progress)
+      const eased = progress * progress * progress * (progress * (progress * 6 - 15) + 10)
       move.rotation.setFromAxisAngle(axes[move.axis], move.direction * Math.PI / 2 * eased)
       move.affected.forEach(({ piece, position, orientation }) => {
         const node = nodes.current.get(piece.id)
@@ -146,7 +147,7 @@ function Cube({ reduced, visible }) {
       if (progress >= 1) {
         settleMove(move, nodes.current)
         activeMove.current = null
-        wait.current = plan.current.length ? randomBetween(3, 5) : 6
+        wait.current = plan.current.length ? randomBetween(2, 2.8) : randomBetween(2.4, 3)
       }
       return
     }

@@ -67,6 +67,7 @@
 .editorial-case .case-mindset figcaption{margin-top:5px;color:var(--muted);font-size:12px}
 .editorial-case .case-mindset p,.editorial-case .case-reflection p{max-width:75ch;margin:13px 0 0;color:var(--secondary);font-size:15px;line-height:1.7}
 .editorial-case .case-reflection{margin-top:19px;padding-left:18px;border-left:2px solid var(--border)}
+.editorial-case .case-section>p.case-confidentiality{max-width:68ch;margin-top:24px;color:var(--secondary);font-size:13.5px;font-style:italic;line-height:1.65}
 .editorial-case .case-mobile-links a{display:flex;gap:10px;align-items:baseline}
 .editorial-case .case-mobile-links a span{color:var(--muted);font:10px 'Geist Mono',monospace}
 @media(max-width:760px){.editorial-case .case-section{scroll-margin-top:78px}.editorial-case .case-detail-grid[data-layout=editorial] li{grid-template-columns:1fr;gap:7px}.editorial-case .case-detail-grid{grid-template-columns:1fr}}

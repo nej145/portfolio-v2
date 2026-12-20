@@ -4,11 +4,7 @@ import { profile } from '../../data/content'
 
 const links = [['Home', 'home'], ['About', 'about'], ['Projects', 'projects'], ['Contact', 'contact']]
 function initialTheme() {
-  try {
-    const value = localStorage.getItem('portfolio-theme')
-    if (value === 'dark' || value === 'light') return value
-  } catch { /* Storage may be unavailable. */ }
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 export default function Header() {
@@ -66,11 +62,33 @@ export default function Header() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#161616' : '#f6f6f4')
   }, [theme])
 
+  useEffect(() => {
+    const onPageShow = event => {
+      if (!event.persisted) return
+      try {
+        const stored = sessionStorage.getItem('portfolio-theme')
+        if (stored === 'dark' || stored === 'light') setTheme(stored)
+      } catch { /* Storage may be unavailable. */ }
+    }
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [])
+
   const chooseTheme = next => {
+    if (next === theme) return
+    const root = document.documentElement
+    root.dataset.themeSwitching = ''
+    root.dataset.theme = next
+    root.style.colorScheme = next
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#161616' : '#f6f6f4')
     setTheme(next)
-    try { localStorage.setItem('portfolio-theme', next) } catch { /* Storage may be unavailable. */ }
+    try { sessionStorage.setItem('portfolio-theme', next) } catch { /* Storage may be unavailable. */ }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { delete root.dataset.themeSwitching })
+    })
   }
 
   const themeKeys = event => {

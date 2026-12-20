@@ -7,7 +7,7 @@ const records = [
     id: 'bellevue', dates: 'December 2026 – Present', kind: 'Experience', ongoing: true,
     title: 'MIS Programmer Intern', organization: 'The Bellevue Manila', field: 'Management Information Systems',
     description: 'Contributing to an internal attendance system while gaining practical experience in software development.',
-    detailLabel: 'Responsibilities', project: { label: 'Project highlight:', name: 'ChronoVue', href: '/projects/chronovue' },
+    detailLabel: 'Responsibilities', project: { label: 'Project highlight:', name: 'Employee Attendance Monitoring System (EAMS)', href: '/projects/eams' },
     details: [
       { icon: 'panels-top-left', title: 'Frontend development', description: 'Developing responsive interfaces and reusable components.' },
       { icon: 'file-text', title: 'Requirements analysis', description: 'Documenting system requirements based on MIS discussions.' },
