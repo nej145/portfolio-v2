@@ -46,7 +46,7 @@ export default function CaseStudyPage({ slug }) {
   const sections = useMemo(() => project ? sectionsFor(project.original) : [], [project])
   useEffect(() => {
     if (project && slug !== resolvedSlug) window.history.replaceState(null, '', `/projects/${resolvedSlug}`)
-    document.title = project ? `${project.title} — ${profile.name}` : `Project Not Found — ${profile.name}`
+    document.title = `${profile.name} | Portfolio`
     if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.description)
   }, [project, resolvedSlug, slug])
   useEffect(() => {
