@@ -1,73 +1,103 @@
 import { toolGroups } from './v1Tools'
 import { v1Projects } from './v1Projects'
 
-export const categories = ['Programming Languages', 'Frontend Development', 'Backend & Databases', 'Mobile Development', 'Game Development', 'Software Testing & QA', 'Version Control', 'IDEs & Editors', 'Design & Project Tools', 'Deployment & Hosting', 'AI-Assisted Development']
-export const categoryFilters = {
-  All: [],
-  Languages: ['Programming Languages'],
-  Frontend: ['Frontend Development'],
-  'Backend & Databases': ['Backend & Databases'],
-  'Mobile Development': ['Mobile Development'],
-  'Game Development': ['Game Development'],
-  'Testing & QA': ['Software Testing & QA'],
-  'Development Tools': ['Version Control', 'IDEs & Editors', 'Design & Project Tools', 'Deployment & Hosting'],
-  'AI Tools': ['AI-Assisted Development'],
-}
-export const experiences = ['Used in Projects', 'Academic Experience', 'Explored']
+export const technologyDescription = "Technologies and tools I've used in projects, encountered through coursework, or explored independently."
 
-const groupCategories = {
-  frontend: ['Frontend Development'], backend: ['Backend & Databases'], mobile: ['Mobile Development'],
-  game: ['Game Development'], project: ['Design & Project Tools'], editors: ['IDEs & Editors'], ai: ['AI-Assisted Development'],
-}
-const categoryOverrides = {
-  'HTML': ['Frontend Development'], 'SQL': ['Programming Languages', 'Backend & Databases'],
-  'Dart': ['Programming Languages', 'Mobile Development'], 'C#': ['Programming Languages', 'Game Development'],
-  'Git': ['Version Control'], 'GitHub': ['Version Control'], 'Netlify': ['Deployment & Hosting'], 'Vercel': ['Deployment & Hosting'],
-  'Antigravity': ['IDEs & Editors', 'AI-Assisted Development'], 'Unity Asset Store': ['Game Development', 'Design & Project Tools'],
-  'Tripo AI': ['Game Development', 'AI-Assisted Development'],
-}
-const experienceByName = {
-  'HTML': 'Used in Projects', 'React.js': 'Used in Projects', 'Tailwind CSS': 'Used in Projects',
-  'SQL': 'Academic Experience', 'MySQL': 'Academic Experience', 'MySQL Workbench': 'Academic Experience',
-  'Flutter': 'Academic Experience', 'Dart': 'Academic Experience', 'C#': 'Used in Projects', 'Unity': 'Used in Projects',
-  'Supabase': 'Explored', 'Firebase': 'Explored', 'Tripo AI': 'Explored', 'Unity Asset Store': 'Explored',
-  'Git': 'Used in Projects', 'GitHub': 'Used in Projects', 'Netlify': 'Explored', 'Vercel': 'Explored',
-  'Microsoft Visual Studio': 'Explored', 'VS Code': 'Used in Projects', 'Antigravity': 'Explored',
-  'OpenAI Codex': 'Used in Projects', 'Google Gemini': 'Explored',
-}
-const docs = {
-  'React.js': 'https://react.dev/learn', 'Tailwind CSS': 'https://tailwindcss.com/docs', 'Unity': 'https://docs.unity.com/en-us',
-  'Git': 'https://git-scm.com/docs',
-}
-const projectTagAliases = { 'React.js': 'React', 'OpenAI Codex': 'Codex' }
 const projectLinks = { siklab: '/projects/siklab', eams: '/projects/eams', elsewhere: '/projects/elsewhere' }
+const projectTagAliases = { 'React.js': 'React', 'OpenAI Codex': 'Codex' }
+const docs = {
+  'React.js': 'https://react.dev/learn',
+  'Tailwind CSS': 'https://tailwindcss.com/docs',
+  Unity: 'https://docs.unity.com/en-us',
+  Git: 'https://git-scm.com/docs',
+}
+
+const catalog = new Map(toolGroups.flatMap(group => group.tools).map(([name, description, icon]) => [name, { description, icon: `/technology-logos/${icon}.svg` }]))
+const additions = {
+  JavaScript: { description: 'Used to build interactive behavior in my web projects.', icon: '/technology-logos/javascript.svg' },
+  CSS: { description: 'Used to style and adapt my web interfaces across screen sizes.', icon: '/technology-logos/css.svg' },
+  Vite: { description: 'Used to develop and build React projects.', icon: '/technology-logos/vite.svg' },
+  'React Router': { description: 'Used for navigation in the attendance system frontend prototype.', icon: '/technology-logos/react-router.svg' },
+  'Visual Studio Code': { description: 'My current primary code editor.', icon: '/technology-logos/vscode.svg' },
+  Playwright: { description: 'Used for browser-based application testing.', icon: '/technology-logos/playwright.svg' },
+  'itch.io': { description: 'Used to deploy and test an early prototype build of SIKLAB.', icon: '/technology-logos/itchdotio.svg' },
+  Pinterest: { description: 'Used to gather visual references, design inspiration, and creative ideas.', icon: '/technology-logos/pinterest.svg' },
+  Laravel: { description: 'Introduced through university coursework.', icon: '/technology-logos/laravel.svg' },
+}
+
+catalog.set('Unity', { ...catalog.get('Unity'), description: 'Used to develop and implement SIKLAB gameplay.' })
+catalog.set('C#', { ...catalog.get('C#'), description: 'Used for gameplay scripting and implementation in Unity.' })
+catalog.set('Unity Asset Store', { ...catalog.get('Unity Asset Store'), description: 'Used to source game assets and development resources.' })
+catalog.set('Tripo AI', { ...catalog.get('Tripo AI'), description: 'Explored for AI-assisted 3D asset generation during game development.' })
+catalog.set('Microsoft Visual Studio', { ...catalog.get('Microsoft Visual Studio'), description: 'Previously used for SIKLAB development before returning to Visual Studio Code.' })
+catalog.set('Netlify', { ...catalog.get('Netlify'), description: 'Previously used to deploy web projects.' })
+catalog.set('Google Drive', { ...catalog.get('Google Drive'), description: 'Used to organize project files and documentation for collaboration.' })
+catalog.set('Vercel', { ...catalog.get('Vercel'), description: 'Used to deploy Elsewhere.' })
+catalog.set('Antigravity', { ...catalog.get('Antigravity'), description: 'An AI-assisted editor used while working through code changes.' })
+catalog.set('Google Gemini', { ...catalog.get('Google Gemini'), description: 'Used for AI-assisted project development and research.' })
+catalog.set('Supabase', { ...catalog.get('Supabase'), description: 'Introduced through university coursework as a backend platform.' })
+catalog.set('Firebase', { ...catalog.get('Firebase'), description: 'Introduced through university coursework as a backend platform.' })
+
+const groupDefinitions = [
+  {
+    id: 'current', title: 'Current Development Stack',
+    description: 'Technologies and tools I regularly use.',
+    sections: [
+      { title: 'Languages & Frontend', names: ['JavaScript', 'HTML', 'CSS', 'React.js', 'Tailwind CSS', 'Vite', 'React Router'] },
+      { title: 'Development & Deployment', names: ['Git', 'GitHub', 'Visual Studio Code', 'Antigravity', 'Vercel'] },
+      { title: 'AI-Assisted Development', names: ['ChatGPT', 'OpenAI Codex', 'Google Gemini'] },
+    ],
+  },
+  {
+    id: 'projects', title: 'Additional Project Experience',
+    description: 'Technologies and tools used in previous projects and supporting development workflows.',
+    sections: [
+      { title: 'Game Development & Assets', names: ['Unity', 'C#', 'Unity Asset Store', 'Tripo AI'] },
+      { title: 'Development & Testing', names: ['Microsoft Visual Studio', 'Playwright'] },
+      { title: 'Deployment & Distribution', names: ['Netlify', 'itch.io'] },
+      { title: 'Research & Productivity', names: ['Pinterest', 'Google Drive'] },
+    ],
+  },
+  {
+    id: 'academic', title: 'Academic Exposure',
+    description: 'Technologies introduced or practiced through university coursework.',
+    sections: [
+      { title: 'Backend & Databases', names: ['SQL', 'MySQL', 'Supabase', 'Firebase', 'Laravel'] },
+      { title: 'Mobile Development', names: ['Flutter', 'Dart'] },
+    ],
+  },
+]
+
 function relatedProjects(name) {
   const tag = projectTagAliases[name] || name
-  return v1Projects.filter(project => project.tags?.some(value => value.toLowerCase() === tag.toLowerCase())).map(project => ({ name: project.shortName || project.name, href: projectLinks[project.id] }))
+  const tagged = v1Projects.filter(project => project.tags?.some(value => value.toLowerCase() === tag.toLowerCase()))
+  // Elsewhere's public deployment URL establishes this link even though Vercel is not a project tag.
+  const extraProjectId = name === 'Vercel' ? 'elsewhere' : ['Microsoft Visual Studio', 'itch.io'].includes(name) ? 'siklab' : null
+  const matches = extraProjectId ? [...tagged, v1Projects.find(project => project.id === extraProjectId)] : tagged
+  return [...new Map(matches.filter(Boolean).map(project => [project.id, { name: project.shortName || project.name, href: projectLinks[project.id] }])).values()]
 }
-const fromCatalog = toolGroups.flatMap(group => group.tools.map(([name, description, icon]) => ({
-  id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, description,
-  icon: `/technology-logos/${icon}.svg`, categories: categoryOverrides[name] || groupCategories[group.id],
-  type: group.filter, experience: experienceByName[name] || null, projects: relatedProjects(name), docs: docs[name] || null,
-})))
 
-// These are named in V1 project technology tags but have no separate V1 tool description.
-const projectTagIcons = { JavaScript: 'javascript', CSS: 'css', Vite: 'vite', 'React Router': 'react-router', 'Lucide React': 'lucide' }
+const seen = new Set()
+export const technologyGroups = groupDefinitions.map(group => ({
+  ...group,
+  sections: group.sections.map(section => ({
+    ...section,
+    items: section.names.map(name => {
+      if (seen.has(name)) throw new Error(`Technology listed more than once: ${name}`)
+      seen.add(name)
+      const record = additions[name] || catalog.get(name)
+      if (!record) throw new Error(`Missing technology details: ${name}`)
+      return {
+        id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name,
+        ...record, docs: docs[name] || null, projects: relatedProjects(name),
+        categories: [group.title],
+      }
+    }),
+  })),
+}))
 
-const fromProjectTags = [
-  ['JavaScript', ['Programming Languages', 'Frontend Development'], 'Used in Projects'],
-  ['CSS', ['Frontend Development'], 'Used in Projects'],
-  ['Vite', ['Frontend Development'], 'Used in Projects'],
-  ['React Router', ['Frontend Development'], 'Used in Projects'],
-  ['Lucide React', ['Frontend Development'], 'Used in Projects'],
-  ['jsQR', ['Frontend Development'], 'Used in Projects'],
-  ['JSX', ['Frontend Development'], 'Academic Experience'],
-  ['PropTypes', ['Frontend Development'], 'Academic Experience'],
-].map(([name, categories, experience]) => {
-  const projects = relatedProjects(name)
-  return { id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name,
-    description: `Listed in the ${projects.map(project => project.name).join(' and ')} project technology stack.`,
-    icon: projectTagIcons[name] ? `/technology-logos/${projectTagIcons[name]}.svg` : null, categories, type: categories[0], experience, projects, docs: null }
-})
+export const technologies = technologyGroups.flatMap(group => group.sections.flatMap(section => section.items))
 
-export const technologies = [...fromCatalog, ...fromProjectTags]
+// Retained for older technology components that still read the shared catalog.
+export const categories = technologyGroups.map(group => group.title)
+export const categoryFilters = Object.fromEntries([['All', []], ...categories.map(category => [category, [category]])])

@@ -4,7 +4,7 @@ export default function SkillsCompetencies() {
   return (
     <div className="skills-section">
       <p className="ledger-section-intro">
-        Skills I&apos;ve developed through university projects, personal work, and my internship.
+        Skills developed through university projects, personal work, and internship experience.
       </p>
       <div className="skills-categories">
         {skillGroups.map(group => (

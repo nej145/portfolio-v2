@@ -15,6 +15,9 @@ import './styles/editorial.css'
 import './styles/dossier.css'
 import './styles/blueprint.css'
 import './styles/metallic-glass.css'
+import './styles/visual-identity.css'
+import './styles/aurora.css'
+import './styles/header-footer.css'
 
 function ProjectsRedirect(){
   useEffect(()=>{window.location.replace('/#projects')},[])

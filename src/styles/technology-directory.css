@@ -1,0 +1,211 @@
+.tech-directory .directory-header {
+  padding-bottom: 28px;
+}
+
+.tech-directory-groups {
+  border-bottom: 1px solid var(--border);
+}
+
+.tech-experience {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 18px;
+  padding: 28px 0 30px;
+  border-top: 1px solid var(--border);
+}
+
+.tech-experience-number {
+  padding-top: 5px;
+  color: var(--muted);
+  font: 13px 'Geist Mono', monospace;
+}
+
+.tech-experience-content {
+  min-width: 0;
+}
+
+.tech-experience-heading {
+  margin-bottom: 22px;
+}
+
+.tech-experience-heading h2 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+
+.tech-experience-heading p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tech-subcategory {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.tech-subcategory h3 {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: 12px 'Geist Mono', monospace;
+  line-height: 1.5;
+}
+
+.tech-directory-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.tech-directory-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: 13px Geist, Arial, sans-serif;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.tech-directory-item:hover {
+  background: var(--raised);
+}
+
+.tech-directory-item:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.tech-directory-item img {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+}
+
+.tech-directory-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .tech-directory-item img[src*="github"],
+[data-theme="dark"] .tech-directory-item img[src*="unity"],
+[data-theme="dark"] .tech-directory-item img[src*="vercel"],
+[data-theme="dark"] .tech-directory-item img[src*="google-drive"],
+[data-theme="dark"] .tech-directory-item img[src*="openai.svg"],
+[data-theme="dark"] .tech-directory-item img[src*="itchdotio"],
+[data-theme="dark"] .tech-directory-item img[src*="pinterest"] {
+  filter: invert(1);
+}
+
+.tech-directory-detail {
+  padding: 22px 24px 25px;
+}
+
+.tech-directory-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech-directory-detail-heading img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+
+.tech-directory-detail h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.tech-directory-detail p {
+  margin: 17px 0 0;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.tech-directory-detail-links {
+  margin-top: 22px;
+}
+
+.tech-directory-detail-links h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: 12px 'Geist Mono', monospace;
+}
+
+.tech-directory-detail-links a,
+.tech-directory-docs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 16px 4px 0;
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tech-directory-docs {
+  margin-top: 20px;
+}
+
+[data-theme="dark"] .tech-directory-detail-heading img[src*="github"],
+[data-theme="dark"] .tech-directory-detail-heading img[src*="unity"],
+[data-theme="dark"] .tech-directory-detail-heading img[src*="vercel"],
+[data-theme="dark"] .tech-directory-detail-heading img[src*="google-drive"],
+[data-theme="dark"] .tech-directory-detail-heading img[src*="openai.svg"],
+[data-theme="dark"] .tech-directory-detail-heading img[src*="itchdotio"],
+[data-theme="dark"] .tech-directory-detail-heading img[src*="pinterest"] {
+  filter: invert(1);
+}
+
+@media (max-width: 760px) {
+  .tech-subcategory {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-experience {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 23px 0 25px;
+  }
+
+  .tech-directory-items {
+    gap: 3px 7px;
+  }
+
+  .tech-directory-item {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-directory-item {
+    transition: none;
+  }
+}

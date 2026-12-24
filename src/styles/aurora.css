@@ -1,0 +1,99 @@
+.hero-aurora {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  color: #c9ccd0;
+  opacity: .9;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+  --aurora-light: #b8beca29;
+  --aurora-mid: #868d9829;
+  --aurora-low: #4f58651c;
+}
+.hero-aurora-field {
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  width: 110%;
+  height: 160%;
+  border-radius: 50%;
+  transform-origin: 65% 50%;
+  will-change: transform;
+}
+.hero-aurora-field-one {
+  background: radial-gradient(ellipse 47% 36% at 69% 44%, var(--aurora-light), transparent 100%);
+  animation: aurora-drift-one 26s ease-in-out infinite alternate;
+}
+.hero-aurora-field-two {
+  background: radial-gradient(ellipse 37% 48% at 55% 57%, var(--aurora-mid), transparent 100%);
+  animation: aurora-drift-two 22s ease-in-out infinite alternate;
+}
+.hero-aurora-field-three {
+  background: radial-gradient(ellipse 44% 30% at 79% 62%, var(--aurora-low), transparent 100%);
+  animation: aurora-drift-three 29s ease-in-out infinite alternate;
+}
+.hero-aurora-refraction {
+  position: absolute;
+  top: -7%;
+  right: -11%;
+  width: min(79%, 1050px);
+  height: 112%;
+  overflow: visible;
+  opacity: .26;
+  filter: blur(13px);
+  mask-image: linear-gradient(to right, transparent, #000 31%, #000 77%, transparent);
+}
+.hero-aurora-refraction-layer {
+  fill: none;
+  stroke: url(#aurora-reflection);
+  stroke-width: 26;
+  stroke-linecap: round;
+  transform-origin: center;
+  animation: aurora-refraction 25s ease-in-out infinite alternate;
+}
+.hero-aurora-refraction-layer path:nth-child(2) { stroke-width: 13; opacity: .7; }
+.hero-aurora-refraction-layer path:nth-child(3) { stroke-width: 19; opacity: .55; }
+
+[data-theme="light"] .hero-aurora {
+  color: #69727e;
+  opacity: 1;
+  --aurora-light: #d1d5dbbd;
+  --aurora-mid: #aeb5bfa8;
+  --aurora-low: #858e9a70;
+}
+[data-theme="light"] .hero-aurora-field-one {
+  background: radial-gradient(ellipse 47% 36% at 69% 44%, #f8f8f8 0%, var(--aurora-light) 44%, transparent 100%);
+}
+[data-theme="light"] .hero-aurora-refraction { opacity: .48; filter: blur(7px); }
+
+@keyframes aurora-drift-one {
+  from { transform: translate3d(-2%, 1%, 0) rotate(-4deg) scale(.97); }
+  to { transform: translate3d(3%, -2%, 0) rotate(4deg) scale(1.04); }
+}
+@keyframes aurora-drift-two {
+  from { transform: translate3d(3%, -3%, 0) rotate(3deg) scale(1.03); }
+  to { transform: translate3d(-3%, 3%, 0) rotate(-4deg) scale(.96); }
+}
+@keyframes aurora-drift-three {
+  from { transform: translate3d(-3%, 2%, 0) rotate(-3deg) scale(.98); }
+  to { transform: translate3d(2%, -2%, 0) rotate(3deg) scale(1.04); }
+}
+@keyframes aurora-refraction {
+  from { transform: translate3d(-2%, 1%, 0) rotate(-2deg); opacity: .72; }
+  to { transform: translate3d(3%, -2%, 0) rotate(2deg); opacity: 1; }
+}
+@media (max-width: 700px) {
+  .hero-aurora-field { top: 8%; right: -43%; width: 140%; height: 110%; }
+  .hero-aurora-refraction { top: 35%; right: -27%; width: 120%; height: 65%; opacity: .16; }
+  [data-theme="light"] .hero-aurora-refraction { opacity: .3; }
+  .hero-aurora-field-three { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-aurora-refraction { display: none; }
+  .hero-aurora-field { will-change: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora-field, .hero-aurora-refraction-layer { animation: none; will-change: auto; }
+}

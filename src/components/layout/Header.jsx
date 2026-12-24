@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { profile } from '../../data/content'
+import { homeScrollTarget, homeSectionTop, scrollToHomeSection } from '../../utils/homeNavigation'
 
-const links = [['Home', 'home'], ['About', 'about'], ['Projects', 'projects'], ['Contact', 'contact']]
+const links = [['Home', 'home'], ['About', 'about'], ['Projects', 'projects'], ['Tech Stack', 'toolkit'], ['Skills', 'skills'], ['Contact', 'contact']]
 function initialTheme() {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
@@ -13,18 +14,16 @@ export default function Header() {
   const [active, setActive] = useState('Home')
   const [scrolled, setScrolled] = useState(false)
   const navigation = useRef(null)
+  const navRef = useRef(null)
 
   useEffect(() => {
     if (window.location.pathname !== '/') return
-    const topOf = id => {
-      const section = document.getElementById(id)
-      return section ? section.getBoundingClientRect().top + window.scrollY : null
-    }
     const sync = () => {
       if (navigation.current) return
       if (window.scrollY < 40) { setActive('Home'); return }
-      const readingLine = window.scrollY + window.innerHeight * .5
-      const current = links.filter(([, id]) => { const top = topOf(id); return top !== null && top <= readingLine }).at(-1)
+      const headerHeight = document.querySelector('.minimal-nav')?.getBoundingClientRect().height || 64
+      const readingLine = window.scrollY + headerHeight + 32
+      const current = links.filter(([, id]) => { const top = homeSectionTop(id); return top !== null && top <= readingLine }).at(-1)
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight
       setActive(window.scrollY >= maxScroll - 2 ? 'Contact' : current?.[0] || 'Home')
     }
@@ -32,13 +31,18 @@ export default function Header() {
     const interruptKey = event => {
       if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) interrupt()
     }
+    const locationChanged = () => {
+      navigation.current = null
+      requestAnimationFrame(sync)
+    }
     window.addEventListener('scroll', sync, { passive: true })
     window.addEventListener('resize', sync)
     window.addEventListener('wheel', interrupt, { passive: true })
     window.addEventListener('touchstart', interrupt, { passive: true })
     window.addEventListener('keydown', interruptKey)
-    window.addEventListener('popstate', sync)
-    window.addEventListener('pageshow', sync)
+    window.addEventListener('popstate', locationChanged)
+    window.addEventListener('hashchange', locationChanged)
+    window.addEventListener('pageshow', locationChanged)
     requestAnimationFrame(sync)
     return () => {
       window.removeEventListener('scroll', sync)
@@ -46,8 +50,9 @@ export default function Header() {
       window.removeEventListener('wheel', interrupt)
       window.removeEventListener('touchstart', interrupt)
       window.removeEventListener('keydown', interruptKey)
-      window.removeEventListener('popstate', sync)
-      window.removeEventListener('pageshow', sync)
+      window.removeEventListener('popstate', locationChanged)
+      window.removeEventListener('hashchange', locationChanged)
+      window.removeEventListener('pageshow', locationChanged)
       navigation.current = null
     }
   }, [])
@@ -102,17 +107,14 @@ export default function Header() {
   const chooseSection = (event, label, id) => {
     setOpen(false)
     if (window.location.pathname !== '/') return
-    const section = document.getElementById(id)
-    if (!section) return
+    const target = homeScrollTarget(id)
+    if (target === null) return
     event.preventDefault()
-    const headerHeight = document.querySelector('.minimal-nav')?.getBoundingClientRect().height || 62
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-    const target = id === 'home' ? 0 : Math.max(0, Math.min(maxScroll, section.getBoundingClientRect().top + window.scrollY - headerHeight - 16))
-    window.history.pushState(null, '', `/#${id}`)
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `/#${id}`)
     setActive(label)
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     navigation.current = { target }
-    window.scrollTo({ top: target, behavior: reduced ? 'instant' : 'smooth' })
+    scrollToHomeSection(id, reduced ? 'instant' : 'smooth')
     let stable = 0
     let previous = window.scrollY
     const check = () => {
@@ -126,5 +128,24 @@ export default function Header() {
     requestAnimationFrame(check)
   }
 
-  return <header className={`site-header minimal-nav${scrolled ? ' is-scrolled' : ''}`}><div className="container nav-row"><a className="wordmark" href="/" aria-label={`${profile.name}, home`}><span className="editorial-wordmark">JC.</span></a><nav className={open ? 'is-open' : ''} aria-label="Primary navigation">{links.map(([label, id]) => <a key={label} href={`/#${id}`} aria-current={window.location.pathname === '/' && active === label ? 'location' : undefined} onClick={event => chooseSection(event, label, id)}>{label}</a>)}</nav><div className="header-actions"><div className="theme-segment" role="group" aria-label="Display theme" data-theme={theme} onKeyDown={themeKeys}><span className="theme-segment-indicator" aria-hidden="true"/><button type="button" data-value="light" aria-label="Light mode" title="Light mode" aria-pressed={theme === 'light'} onClick={() => chooseTheme('light')}><Sun size={16} aria-hidden="true"/></button><button type="button" data-value="dark" aria-label="Dark mode" title="Dark mode" aria-pressed={theme === 'dark'} onClick={() => chooseTheme('dark')}><Moon size={16} aria-hidden="true"/></button></div><button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? <X size={21}/> : <Menu size={21}/>}</button></div></div></header>
+  const currentPage = window.location.pathname.replace(/\/$/, '') || '/'
+  const highlighted = currentPage === '/' ? active : currentPage.startsWith('/projects/') ? 'Projects' : currentPage === '/technologies' ? 'Tech Stack' : null
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+    const updateIndicator = () => {
+      const selected = nav.querySelector('a[aria-current="location"]')
+      if (!selected) { nav.style.removeProperty('--nav-indicator-visible'); return }
+      nav.style.setProperty('--nav-indicator-x', `${selected.offsetLeft}px`)
+      nav.style.setProperty('--nav-indicator-width', `${selected.offsetWidth}px`)
+      nav.style.setProperty('--nav-indicator-visible', '1')
+    }
+    updateIndicator()
+    const observer = new ResizeObserver(updateIndicator)
+    observer.observe(nav)
+    nav.querySelectorAll('a').forEach(link => observer.observe(link))
+    document.fonts?.ready.then(updateIndicator)
+    return () => observer.disconnect()
+  }, [highlighted, open])
+  return <header className={`site-header minimal-nav${scrolled ? ' is-scrolled' : ''}`}><div className="container nav-row"><a className="wordmark" href="/" aria-label={`${profile.name}, home`}><span className="editorial-wordmark">JC.</span></a><nav ref={navRef} className={`segmented-nav${open ? ' is-open' : ''}`} aria-label="Primary navigation"><span className="segmented-nav-indicator" aria-hidden="true"/>{links.map(([label, id]) => <a key={label} href={`/#${id}`} aria-current={highlighted === label ? 'location' : undefined} onClick={event => chooseSection(event, label, id)}>{label}</a>)}</nav><div className="header-actions"><div className="theme-segment" role="group" aria-label="Display theme" data-theme={theme} onKeyDown={themeKeys}><span className="theme-segment-indicator" aria-hidden="true"/><button type="button" data-value="light" aria-label="Light mode" title="Light mode" aria-pressed={theme === 'light'} onClick={() => chooseTheme('light')}><Sun size={16} aria-hidden="true"/></button><button type="button" data-value="dark" aria-label="Dark mode" title="Dark mode" aria-pressed={theme === 'dark'} onClick={() => chooseTheme('dark')}><Moon size={16} aria-hidden="true"/></button></div><button className="menu-toggle" type="button" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? <X size={21}/> : <Menu size={21}/>}</button></div></div></header>
 }
