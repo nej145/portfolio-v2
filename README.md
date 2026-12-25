@@ -1,40 +1,83 @@
-# Jennifer Leigh S. Chio — Portfolio V2
+# Developer Portfolio — V2
 
-A React and Vite portfolio with a monochrome blueprint layout, a rotatable 3D Rubik's Cube, dedicated project case studies, and a categorized technology directory. Geist and Geist Mono are self-hosted.
+A personal developer portfolio built with React and Vite, featuring a minimalist monochrome interface, interactive 3D elements, detailed project showcases, and an experience-based technology directory.
 
-## Run locally
+## Features
+
+- Responsive layouts across desktop, tablet, and mobile.
+- Light and dark themes.
+- Animated monochrome hero background.
+- Interactive 3D Rubik's Cube.
+- Expandable internship responsibilities and academic experience.
+- Dedicated project showcase pages.
+- Categorized technology directory.
+- Development workflow and skills overview.
+- Route-aware navigation and section tracking.
+
+## Technology Stack
+
+- React
+- JavaScript
+- Vite
+- CSS
+- Tailwind CSS
+- React Router
+- Lucide React
+
+## Getting Started
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Checks:
+## Development Checks
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## Content and routes
+## Application Routes
 
-- `/` — profile, about, current role, education, projects, tools preview, skills & competencies, seminars, and contact
-- `/projects/siklab`, `/projects/eams`, `/projects/elsewhere` — documentation-style case studies
-- `/technologies` — 32 technologies and tools, grouped by experience
+| Route | Description |
+| --- | --- |
+| `/` | Main portfolio |
+| `/projects/siklab` | Academic capstone project |
+| `/projects/eams` | Internship development project |
+| `/projects/elsewhere` | Personal website project |
+| `/technologies` | Technology directory |
 
-The cube is lazy-loaded and rotates by dragging. It uses a static illustration if WebGL is unavailable. The curated technology records, descriptions, documentation links, and related project links live in `src/data/technologyLibrary.js` and are available from the directory's detail dialogs.
+## Project Structure
 
-Portfolio V1 in `../JenniferChio` remains read-only. Its migrated content and copied assets live in this project. The owner supplied the GitHub and LinkedIn URLs. No résumé, certificate files, or published blog articles were available, so the site has no fabricated links or empty sections.
+| Directory | Purpose |
+| --- | --- |
+| `src/pages/` | Portfolio and project pages |
+| `src/sections/` | Homepage sections |
+| `src/components/` | Reusable interface components |
+| `src/components/three/` | Interactive 3D components |
+| `src/data/` | Portfolio content and technology records |
+| `src/styles/` | Application styling and theme configuration |
 
-## Key files
+## Development Approach
 
-- `src/pages/HomePage.jsx` — blueprint homepage
-- `src/sections/BlueprintHero.jsx` — profile and cube hero
-- `src/components/three/RubiksCube.jsx` — rotatable 3D cube
-- `src/sections/ExperienceEducation.jsx` — chronological records
-- `src/sections/SkillsCompetencies.jsx` — categorized skills and competencies grid
-- `src/pages/CaseStudyPage.jsx` — project case studies
-- `src/pages/TechnologiesPage.jsx` — technology directory
-- `src/styles/blueprint.css` — blueprint theme and layout
-- `src/data/content.js` — profile, projects, and seminars
-- `src/data/technologyLibrary.js` — experience groups and technology entries
+The portfolio follows an iterative, prompt-based development workflow involving requirements analysis, implementation, functional testing, refinement, and documentation.
+
+## Live Website
+
+https://jenniferleigh.vercel.app/
+
+## Project Status
+
+Actively maintained and refined as development experience and technical knowledge evolve.
+
+## Confidentiality
+
+This repository contains the portfolio implementation only. Source code, confidential documentation, and internal information belonging to featured organizational projects are not included.
