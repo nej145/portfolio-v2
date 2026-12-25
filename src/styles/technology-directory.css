@@ -105,6 +105,10 @@
   filter: invert(1);
 }
 
+[data-theme="dark"] .tech-directory-item img[src*="postgresql"] {
+  filter: brightness(1.35);
+}
+
 @media (max-width: 760px) {
   .tech-subcategory {
     grid-template-columns: 1fr;

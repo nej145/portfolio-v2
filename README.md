@@ -8,7 +8,7 @@ Jennifer Leigh S. Chio's developer portfolio, built with React and Vite. It uses
 - Homepage sections for About, Development Approach, Experience, Education, Projects, a technology preview, Skills & Competencies, Seminars, and Contact.
 - Expandable workflow details, internship responsibilities, and academic experience.
 - Dedicated pages for SIKLAB, EAMS, and Elsewhere, with section navigation.
-- Experience-based technology directory showing 36 unique technologies and tools as static logos and names. Its displayed count is calculated from the shared catalog.
+- Experience-based technology directory showing 37 unique technologies and tools as static logos and names. Its displayed count is calculated from the shared catalog.
 - Route-aware navigation and active section tracking.
 
 ## Technology stack

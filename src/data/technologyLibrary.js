@@ -26,6 +26,7 @@ const additions = {
   Python: { description: 'Introduced through university coursework.', icon: '/technology-logos/python.svg' },
   Java: { description: 'Introduced through university coursework.', icon: '/technology-logos/java.svg' },
   'Apache NetBeans': { description: 'Introduced through university coursework as a development tool.', icon: '/technology-logos/apache-netbeans.svg' },
+  PostgreSQL: { description: 'Introduced through university coursework.', icon: '/technology-logos/postgresql.svg' },
   Laravel: { description: 'Introduced through university coursework.', icon: '/technology-logos/laravel.svg' },
 }
 
@@ -66,7 +67,7 @@ const groupDefinitions = [
     id: 'academic', title: 'Academic Exposure',
     description: 'Technologies introduced or practiced through university coursework.',
     sections: [
-      { title: 'Backend & Databases', names: ['SQL', 'MySQL', 'Supabase', 'Firebase', 'Laravel'] },
+      { title: 'Backend & Databases', names: ['SQL', 'MySQL', 'PostgreSQL', 'Supabase', 'Firebase', 'Laravel'] },
       { title: 'Mobile Development', names: ['Flutter', 'Dart'] },
       { title: 'Programming Languages', names: ['Python', 'Java'] },
       { title: 'Development Tools', names: ['Apache NetBeans'] },
