@@ -36,23 +36,18 @@ export function ProjectTopNav({ projects, activeSlug, onBack }) {
   )
 }
 
-export function ProjectBottomNav({ previous, next, onBack }) {
+export function ProjectBottomNav({ projects, activeSlug }) {
+  const otherProjects = projects.filter(project => project.slug !== activeSlug)
+
   return (
-    <nav className="case-bottom-nav" aria-label="Project navigation">
-      <a href="/#projects" onClick={onBack}>
-        <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
-      </a>
-      <div>
-        {previous && (
-          <a href={`/projects/${previous.slug}`} title={previous.fullTitle}>
-            <ArrowLeft size={16} aria-hidden="true" /> {previous.shortTitle}
+    <nav className="case-bottom-nav" aria-label="Explore other projects">
+      <span className="case-bottom-label">Explore Projects</span>
+      <div className="case-bottom-links">
+        {otherProjects.map(project => (
+          <a href={`/projects/${project.slug}`} title={project.fullTitle} key={project.id}>
+            {project.shortTitle} <ArrowRight size={15} aria-hidden="true" />
           </a>
-        )}
-        {next && (
-          <a href={`/projects/${next.slug}`} title={next.fullTitle}>
-            {next.shortTitle} <ArrowRight size={16} aria-hidden="true" />
-          </a>
-        )}
+        ))}
       </div>
     </nav>
   )

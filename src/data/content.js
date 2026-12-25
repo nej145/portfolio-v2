@@ -103,35 +103,42 @@ export const developmentFocus = [
 export const skillGroups = [
   {
     id: 'software-web',
-    title: 'Software & Web Development',
+    title: 'Web & Application Development',
     skills: [
-      'Software Development',
-      'Web Application Development',
       'Frontend Development',
-      'Software Prototyping',
+      'Web Application Development',
       'Responsive Web Design',
-      'Debugging',
+      'Software Prototyping',
     ],
   },
   {
     id: 'game-development',
     title: 'Game Development',
     skills: [
-      'Game Mechanics',
-      'Gameplay Implementation',
+      'Gameplay Mechanics & Implementation',
+      'Player & NPC Interactions',
       'Game Systems Integration',
-      'Game Testing',
+      'Scene Integration',
     ],
   },
   {
-    id: 'engineering-practices',
-    title: 'Software Engineering Practices',
+    id: 'development-practices',
+    title: 'Development Practices',
     skills: [
       'Requirements Analysis',
       'Technical Documentation',
-      'Functional Testing',
       'Version Control',
       'Prompt Engineering',
+    ],
+  },
+  {
+    id: 'testing-troubleshooting',
+    title: 'Testing & Troubleshooting',
+    skills: [
+      'Functional Testing',
+      'Gameplay Testing',
+      'Debugging & Bug Fixing',
+      'Integration Testing',
     ],
   },
   {
