@@ -1,6 +1,6 @@
-# Jennifer Leigh S. Chio — Portfolio V2
+# Portfolio V2
 
-A React and Vite portfolio with a monochrome blueprint layout, a rotatable 3D Rubik's Cube, dedicated project case studies, and a categorized technology directory. Geist and Geist Mono are self-hosted.
+A React and Vite portfolio with a minimalist monochrome design, an animated aurora hero, an interactive 3D Rubik's Cube, dedicated project pages, and a technology directory. The current interface uses Manrope for headings and DM Sans for body text.
 
 ## Run locally
 
@@ -9,32 +9,31 @@ npm install
 npm run dev
 ```
 
-Checks:
+Run the project checks with:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## Content and routes
+## Pages and content
 
-- `/` — profile, about, current role, education, projects, tools preview, skills & competencies, seminars, and contact
-- `/projects/siklab`, `/projects/eams`, `/projects/elsewhere` — documentation-style case studies
-- `/technologies` — 32 technologies and tools, grouped by experience
+- `/` — profile, About, development workflow, Experience, Education, Projects, technology preview, Skills & Competencies, Seminars, and Contact
+- `/projects/siklab`, `/projects/eams`, `/projects/elsewhere` — project detail pages
+- `/technologies` — 36 technologies and tools grouped by experience
+- `/blog` — a page indicating that no articles have been published yet
 
-The cube is lazy-loaded and rotates by dragging. It uses a static illustration if WebGL is unavailable. The curated technology records, descriptions, documentation links, and related project links live in `src/data/technologyLibrary.js` and are available from the directory's detail dialogs.
-
-Portfolio V1 in `../JenniferChio` remains read-only. Its migrated content and copied assets live in this project. The owner supplied the GitHub and LinkedIn URLs. No résumé, certificate files, or published blog articles were available, so the site has no fabricated links or empty sections.
+The cube loads separately, supports drag rotation, and animates itself when idle. If WebGL is unavailable, a static illustration appears. The technology directory displays static logos and names; its count is calculated from unique entries in the shared catalog.
 
 ## Key files
 
-- `src/pages/HomePage.jsx` — blueprint homepage
-- `src/sections/BlueprintHero.jsx` — profile and cube hero
-- `src/components/three/RubiksCube.jsx` — rotatable 3D cube
-- `src/sections/ExperienceEducation.jsx` — chronological records
-- `src/sections/SkillsCompetencies.jsx` — categorized skills and competencies grid
-- `src/pages/CaseStudyPage.jsx` — project case studies
+- `src/pages/HomePage.jsx` — homepage sections
+- `src/sections/BlueprintHero.jsx` and `src/sections/AuroraBackground.jsx` — hero content and background
+- `src/components/three/RubiksCube.jsx` — interactive cube
+- `src/sections/ExperienceEducation.jsx` — experience and education records
+- `src/sections/SkillsCompetencies.jsx` — skills categories
+- `src/pages/CaseStudyPage.jsx` — project detail pages
 - `src/pages/TechnologiesPage.jsx` — technology directory
-- `src/styles/blueprint.css` — blueprint theme and layout
-- `src/data/content.js` — profile, projects, and seminars
-- `src/data/technologyLibrary.js` — experience groups and technology entries
+- `src/data/content.js` — profile, workflow, skills, and seminars
+- `src/data/v1Projects.js` — project descriptions and detailed content
+- `src/data/technologyLibrary.js` — technology groups and descriptions

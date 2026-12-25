@@ -11,7 +11,7 @@
 .experience-description{margin:8px 0 0;color:var(--secondary);font-size:14px;line-height:1.62}
 .experience-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:0;border:0;background:transparent;color:var(--text);font-size:12px;font-weight:600}
 .experience-toggle:hover{text-decoration:underline;text-underline-offset:4px}
-.experience-toggle:focus-visible,.experience-highlight a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.experience-toggle:focus-visible,.experience-highlight:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 .experience-toggle svg{transition:transform .18s ease}
 .experience-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 .experience-details{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .35s ease,opacity .28s ease,visibility .35s}
@@ -24,9 +24,14 @@
 .experience-details li svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--muted)}
 .experience-details h4{margin:0;color:var(--text);font-size:13px;font-weight:600;line-height:1.38}
 .experience-details p{margin:2px 0 0;color:var(--secondary);font-size:12px;line-height:1.5}
-.experience-highlight{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin:13px 0 0;color:var(--muted);font-size:12px}
-.experience-highlight a{display:inline-flex;align-items:center;gap:4px;color:var(--text);font-weight:600}
-.experience-highlight a:hover{text-decoration:underline;text-underline-offset:4px}
+.experience-highlight{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;margin:16px 0 0;padding:13px 0 0;border-top:1px solid color-mix(in srgb,var(--border) 78%,transparent);color:var(--text);text-decoration:none}
+.experience-highlight-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.experience-highlight-label{color:var(--muted);font-size:11px;line-height:1.35}
+.experience-highlight strong{font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.experience-highlight-support{color:var(--secondary);font-size:12px;line-height:1.45}
+.experience-highlight>svg{flex:none;color:var(--muted);transition:transform .18s ease,color .18s ease}
+.experience-highlight:hover strong{text-decoration:underline;text-underline-offset:3px}
+.experience-highlight:hover>svg,.experience-highlight:focus-visible>svg{color:var(--text);transform:translate(2px,-2px)}
 @media(max-width:700px){.experience-record{grid-template-columns:1fr;gap:6px}.experience-record+.experience-record{margin-top:18px}
 .experience-meta{flex-direction:row;flex-wrap:wrap;gap:4px 12px}.experience-details ul{grid-template-columns:1fr;gap:10px}}
-@media(prefers-reduced-motion:reduce){.experience-toggle svg,.experience-details{transition:none}}
+@media(prefers-reduced-motion:reduce){.experience-toggle svg,.experience-details,.experience-highlight>svg{transition:none}}

@@ -40,7 +40,7 @@ function CaseSection({ section, source, isLast }) {
 }
 
 function TableOfContents({ sections, active, mobile = false }) {
-  return <nav aria-label="Case study sections" className={mobile ? 'case-mobile-links' : 'case-sidebar'}>{!mobile && <strong>On this page</strong>}{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? 'location' : undefined}>{section.title}</a>)}</nav>
+  return <nav aria-label="Project sections" className={mobile ? 'case-mobile-links' : 'case-sidebar'}>{!mobile && <strong>On this page</strong>}{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? 'location' : undefined}>{section.title}</a>)}</nav>
 }
 
 function backToProjects(event) {
@@ -62,7 +62,7 @@ export default function CaseStudyPage({ slug }) {
     if (project && slug !== resolvedSlug) window.history.replaceState(null, '', `/projects/${resolvedSlug}`)
     if (!window.location.hash) window.scrollTo(0, 0)
     document.title = project ? `${project.shortTitle || project.title} — ${profile.name} | ${profile.title}` : `${profile.name} | ${profile.title}`
-    if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.description)
+    if (project) document.querySelector('meta[name="description"]')?.setAttribute('content', project.original.caseSummary || project.description)
   }, [project, resolvedSlug, slug])
   useEffect(() => {
     if (!sections.length) return

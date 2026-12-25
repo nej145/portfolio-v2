@@ -290,6 +290,35 @@
     filter 220ms ease;
 }
 
+.blueprint-hero-actions a.hero-source-link { overflow: visible; }
+.blueprint-hero-actions a.hero-source-link::after { display: none; }
+.hero-source-tooltip {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(260px, 80vw);
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 5px 16px #0003;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+.hero-source-link:is(:hover, :focus-visible) .hero-source-tooltip { opacity: 1; visibility: visible; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .hero-source-tooltip { transition: none; transform: none; } }
+
 .blueprint-hero-actions a:first-child::before {
   background: var(--metal-btn-border);
 }

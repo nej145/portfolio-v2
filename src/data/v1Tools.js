@@ -71,7 +71,7 @@ export const toolGroups = [
     tools: [
       ["ChatGPT", "I use ChatGPT to understand concepts, compare approaches, and talk through debugging.", "openai"],
       ["OpenAI Codex", "I use Codex to make code changes and run checks such as lint, builds, and browser tests.", "codex"],
-      ["Google Gemini", "I explored Gemini through Antigravity for AI-assisted coding.", "gemini"],
+      ["Google Gemini", "I used Gemini for AI-assisted coding during project development.", "gemini"],
     ],
   },
 ];

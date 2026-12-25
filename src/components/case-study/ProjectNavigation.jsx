@@ -38,7 +38,7 @@ export function ProjectTopNav({ projects, activeSlug, onBack }) {
 
 export function ProjectBottomNav({ previous, next, onBack }) {
   return (
-    <nav className="case-bottom-nav" aria-label="Case study navigation">
+    <nav className="case-bottom-nav" aria-label="Project navigation">
       <a href="/#projects" onClick={onBack}>
         <ArrowLeft size={16} aria-hidden="true" /> Back to Projects
       </a>

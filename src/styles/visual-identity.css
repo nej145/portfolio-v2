@@ -28,7 +28,7 @@ button, input, select, textarea { font-family: 'DM Sans', Arial, sans-serif; }
 .blueprint-section .experience-body h3 { font-family: Manrope, 'DM Sans', sans-serif; font-weight: 600; }
 .blueprint-section .experience-details-inner > ul { padding-top: 14px; }
 .blueprint-section .experience-details ul { gap: 12px 20px; }
-.blueprint-section .experience-highlight { margin-top: 13px; }
+.blueprint-section .experience-highlight { margin-top: 16px; }
 
 .blueprint-section .ledger-projects { border-top: 0; }
 .blueprint-section .ledger-project { padding-block: 16px; border-bottom-color: color-mix(in srgb, var(--border) 70%, transparent); }

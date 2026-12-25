@@ -81,17 +81,6 @@
   font: 13px Geist, Arial, sans-serif;
   line-height: 1.35;
   text-align: left;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-
-.tech-directory-item:hover {
-  background: var(--raised);
-}
-
-.tech-directory-item:focus-visible {
-  outline: 2px solid var(--text);
-  outline-offset: 2px;
 }
 
 .tech-directory-item img {
@@ -116,71 +105,6 @@
   filter: invert(1);
 }
 
-.tech-directory-detail {
-  padding: 22px 24px 25px;
-}
-
-.tech-directory-detail-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.tech-directory-detail-heading img {
-  width: 29px;
-  height: 29px;
-  object-fit: contain;
-}
-
-.tech-directory-detail h2 {
-  margin: 0;
-  font-size: 21px;
-  font-weight: 600;
-}
-
-.tech-directory-detail p {
-  margin: 17px 0 0;
-  color: var(--secondary);
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.tech-directory-detail-links {
-  margin-top: 22px;
-}
-
-.tech-directory-detail-links h3 {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font: 12px 'Geist Mono', monospace;
-}
-
-.tech-directory-detail-links a,
-.tech-directory-docs {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin: 4px 16px 4px 0;
-  color: var(--text);
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.tech-directory-docs {
-  margin-top: 20px;
-}
-
-[data-theme="dark"] .tech-directory-detail-heading img[src*="github"],
-[data-theme="dark"] .tech-directory-detail-heading img[src*="unity"],
-[data-theme="dark"] .tech-directory-detail-heading img[src*="vercel"],
-[data-theme="dark"] .tech-directory-detail-heading img[src*="google-drive"],
-[data-theme="dark"] .tech-directory-detail-heading img[src*="openai.svg"],
-[data-theme="dark"] .tech-directory-detail-heading img[src*="itchdotio"],
-[data-theme="dark"] .tech-directory-detail-heading img[src*="pinterest"] {
-  filter: invert(1);
-}
-
 @media (max-width: 760px) {
   .tech-subcategory {
     grid-template-columns: 1fr;
@@ -201,11 +125,5 @@
 
   .tech-directory-item {
     font-size: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tech-directory-item {
-    transition: none;
   }
 }

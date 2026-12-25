@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Code2, MapPin } from 'lucide-react'
 import { profile } from '../data/content'
 import AuroraBackground from './AuroraBackground'
 
@@ -86,5 +86,5 @@ export default function BlueprintHero() {
     }
   }, [])
 
-  return <section id="home" className="blueprint-hero" ref={heroRef}><AuroraBackground/><div className="container blueprint-hero-inner"><div className="blueprint-hero-copy"><h1>{profile.name}</h1><p className="blueprint-role">{profile.title}</p><p className="blueprint-academic"><span className="blueprint-degree">{profile.degree}</span><span className="blueprint-specialization">{profile.specialization}</span></p><p className="blueprint-intro">{profile.intro}</p><div className="blueprint-hero-actions"><a href="#projects">Explore Work <ArrowUpRight size={17} aria-hidden="true"/></a>{profile.resume && <a href={profile.resume} target="_blank" rel="noopener noreferrer">View Résumé <ArrowUpRight size={17} aria-hidden="true"/></a>}</div></div><div className="blueprint-cube-bay" ref={cubeRef}><Suspense fallback={<div className="blueprint-cube-loading" aria-label="Loading interactive Rubik's Cube">Loading cube…</div>}><RubiksCube/></Suspense></div></div></section>
+  return <section id="home" className="blueprint-hero" ref={heroRef}><AuroraBackground/><div className="container blueprint-hero-inner"><div className="blueprint-hero-copy"><h1>{profile.name}</h1><p className="blueprint-role">{profile.title}</p><p className="blueprint-academic"><span className="blueprint-degree">{profile.degree}</span><span className="blueprint-specialization">{profile.specialization}</span></p><p className="blueprint-intro">{profile.intro}</p><p className="blueprint-location"><MapPin size={15} aria-hidden="true"/> Bacoor, Cavite, Philippines</p><div className="blueprint-hero-actions"><a href="#projects">Explore Work <ArrowUpRight size={17} aria-hidden="true"/></a><a className="hero-source-link" href={profile.portfolioSource} target="_blank" rel="noopener noreferrer" aria-label="View this portfolio's source code on GitHub (opens in a new tab)"><Code2 size={16} aria-hidden="true"/> Source Code<span className="hero-source-tooltip" aria-hidden="true">View this portfolio's source code on GitHub.</span></a></div></div><div className="blueprint-cube-bay" ref={cubeRef}><Suspense fallback={<div className="blueprint-cube-loading" aria-label="Loading interactive Rubik's Cube">Loading cube…</div>}><RubiksCube/></Suspense></div></div></section>
 }

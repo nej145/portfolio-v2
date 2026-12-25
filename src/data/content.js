@@ -6,11 +6,12 @@ export const profile = {
   degree: 'BS Information Technology',
   specialization: 'Specialization in Mobile and Web Applications',
   role: 'IT Student & Software Developer · BS Information Technology (Specialization in Mobile and Web Applications)',
-  intro: 'Currently an MIS Programming Intern at The Bellevue Manila, with hands-on experience in web application development, game systems development, technical integration, software prototyping, and testing.',
+  intro: 'Currently an MIS Programming Intern at The Bellevue Manila, with experience in web application development, game development, and software prototyping.',
   metaDescription: 'Jennifer Leigh S. Chio — IT Student & Software Developer (BS Information Technology, Specialization in Mobile and Web Applications) and MIS Programming Intern at The Bellevue Manila.',
   email: 'chiojennifers@gmail.com', phone: '+639455108826',
   facebook: 'https://www.facebook.com/jenniferleigh.chio',
-  github: 'https://github.com/derp145',
+  github: 'https://github.com/nej145',
+  portfolioSource: 'https://github.com/nej145/portfolio-v2',
   linkedin: 'https://www.linkedin.com/in/jennifer-leigh-chio-48a43937b',
   elsewhere: 'https://elsewhere-nej.vercel.app/',
   resume: '',
@@ -30,7 +31,7 @@ export const journey = [
   { label: '2021 — 2023 · Education', title: 'Senior High School', detail: 'Information and Communications Technology strand · Samuel Christian College.' },
 ]
 export const howIBuild = {
-  title: 'How I Build',
+  title: 'Development Approach',
   description: 'I approach software development through structured requirements, prompt engineering, and iterative refinement, with an emphasis on functionality, testing, and documentation.',
   stages: [
     {
@@ -81,22 +82,10 @@ export const developmentFocus = [
     description: 'Frontend development, web applications, responsive interfaces, and software prototyping.',
   },
   {
-    id: 'game-systems',
+    id: 'additional-experience',
     icon: 'gamepad-2',
-    title: 'Game Systems Development',
-    description: 'Gameplay mechanics, interaction systems, feature implementation, and game systems integration.',
-  },
-  {
-    id: 'engineering-practices',
-    icon: 'file-text',
-    title: 'Software Engineering Practices',
-    description: 'Requirements analysis, technical documentation, collaborative development, and version control.',
-  },
-  {
-    id: 'testing-debugging',
-    icon: 'bug',
-    title: 'Testing & Debugging',
-    description: 'Functional testing, gameplay testing, integration debugging, and software issue identification.',
+    title: 'Additional Experience',
+    description: 'Gameplay mechanics, game systems integration, and functional testing.',
   },
   {
     id: 'currently-learning',
@@ -143,7 +132,6 @@ export const skillGroups = [
       'Functional Testing',
       'Version Control',
       'Prompt Engineering',
-      'Prompt-Based Development',
     ],
   },
   {

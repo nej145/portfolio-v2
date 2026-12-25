@@ -197,6 +197,14 @@
 .contact-tile-copy strong{overflow-wrap:anywhere;font-size:12px;font-weight:500;line-height:1.35}
 .contact-tile-arrow{flex:none;color:var(--muted);transition:transform .16s,color .16s}
 .contact-tile:hover .contact-tile-arrow{transform:translate(2px,-2px);color:var(--text)}
+.connect-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:16px}
+.connect-secondary a{display:inline-flex;align-items:center;gap:7px;color:var(--secondary);font-size:13px;line-height:1.5;text-decoration:none;transition:color .18s ease}
+.connect-secondary a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.connect-secondary a:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.connect-secondary img{display:block;width:15px;height:15px;object-fit:contain;filter:invert(1)}
+[data-theme="light"] .connect-secondary img{filter:none}
+.connect-secondary a>svg:last-child{color:var(--muted);transition:transform .18s ease}
+.connect-secondary a:hover>svg:last-child{transform:translate(2px,-2px)}
 @media(max-width:800px){.connect-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.connect-tiles{grid-template-columns:1fr}}
 

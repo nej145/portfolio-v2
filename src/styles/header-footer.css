@@ -82,7 +82,13 @@
 .footer-top svg { transition: transform 180ms ease; }
 .footer-top:hover svg { transform: translate(3px, -3px); }
 .footer-top:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.footer-copyright { padding: 12px 0 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; line-height: 1.4; }
+.footer-copyright { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding: 12px 0 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; line-height: 1.4; }
+.site-footer.signature-footer .footer-source { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; text-decoration: none; transition: color 180ms ease; }
+.footer-source img { display: block; flex: none; opacity: .65; }
+[data-theme="dark"] .footer-source img { filter: invert(1); }
+.site-footer.signature-footer .footer-source:hover { color: var(--text); }
+.site-footer.signature-footer .footer-source:hover img { opacity: 1; }
+.footer-source:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 @media (max-width: 900px) and (min-width: 701px) {
   .minimal-nav .nav-row { column-gap: 8px; }
