@@ -39,8 +39,12 @@ function CaseSection({ section, source, isLast }) {
   </section>
 }
 
-function TableOfContents({ sections, active, mobile = false }) {
-  return <nav aria-label="Project sections" className={mobile ? 'case-mobile-links' : 'case-sidebar'}>{!mobile && <strong>On this page</strong>}{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? 'location' : undefined}>{section.title}</a>)}</nav>
+function ProjectShowcaseIntro({ text }) {
+  return <div className="case-showcase-intro"><strong>About this showcase</strong><p>{text}</p></div>
+}
+
+function TableOfContents({ sections, active, intro, mobile = false }) {
+  return <nav aria-label="Project sections" className={mobile ? 'case-mobile-links' : 'case-sidebar'}>{!mobile && <><ProjectShowcaseIntro text={intro}/><strong>On this page</strong></>}{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={active === section.id ? 'location' : undefined}>{section.title}</a>)}</nav>
 }
 
 function backToProjects(event) {
@@ -77,5 +81,5 @@ export default function CaseStudyPage({ slug }) {
   }, [sections])
   if (!project) return <div className="container route-empty"><h1>Project not found.</h1><a href="/#projects" className="inline-link"><ArrowLeft size={16}/> Back to portfolio</a></div>
   const source = project.original
-  return <article className="case-page editorial-case"><div className="container case-container"><ProjectTopNav projects={projects} activeSlug={resolvedSlug} onBack={backToProjects}/><ProjectHeader project={project}/><div className="case-layout"><TableOfContents sections={sections} active={active}/><div className="case-article"><details className="case-mobile-toc"><summary>On this page</summary><TableOfContents sections={sections} active={active} mobile/></details>{sections.map((section, sectionIndex) => <CaseSection key={section.id} isLast={sectionIndex === sections.length - 1} section={section} source={source}/>)}</div></div><ProjectBottomNav projects={projects} activeSlug={resolvedSlug}/></div></article>
+  return <article className="case-page editorial-case"><div className="container case-container"><ProjectTopNav projects={projects} activeSlug={resolvedSlug} onBack={backToProjects}/><ProjectHeader project={project}/><div className="case-layout"><TableOfContents sections={sections} active={active} intro={source.showcaseIntro}/><div className="case-article"><div className="case-mobile-showcase"><ProjectShowcaseIntro text={source.showcaseIntro}/></div><details className="case-mobile-toc"><summary>On this page</summary><TableOfContents sections={sections} active={active} mobile/></details>{sections.map((section, sectionIndex) => <CaseSection key={section.id} isLast={sectionIndex === sections.length - 1} section={section} source={source}/>)}</div></div><ProjectBottomNav projects={projects} activeSlug={resolvedSlug}/></div></article>
 }

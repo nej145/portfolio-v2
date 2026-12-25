@@ -16,7 +16,7 @@ import './styles/dossier.css'
 import './styles/blueprint.css'
 import './styles/metallic-glass.css'
 import './styles/visual-identity.css'
-import './styles/aurora.css'
+import './styles/soft-light-sweep.css'
 import './styles/header-footer.css'
 
 function ProjectsRedirect(){

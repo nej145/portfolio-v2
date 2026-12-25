@@ -1,0 +1,139 @@
+.hero-soft-light {
+  --sweep-ambient: rgb(168 176 188 / 11%);
+  --sweep-shadow: rgb(4 6 9 / 34%);
+  --sweep-mid: rgb(132 141 154 / 22%);
+  --sweep-highlight: rgb(228 234 242 / 30%);
+  --sweep-secondary-mid: rgb(120 129 142 / 16%);
+  --sweep-secondary-peak: rgb(212 220 230 / 21%);
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background: radial-gradient(ellipse 68% 64% at 50% 42%, var(--sweep-ambient), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+}
+
+.hero-soft-light::before,
+.hero-soft-light::after {
+  content: '';
+  position: absolute;
+  top: -35%;
+  bottom: -35%;
+  left: -60%;
+  width: 220%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Primary brushed-silver specular band sweeping edge to edge. */
+.hero-soft-light::before {
+  background: linear-gradient(
+    114deg,
+    transparent 30%,
+    var(--sweep-shadow) 39%,
+    var(--sweep-mid) 46%,
+    var(--sweep-highlight) 50%,
+    var(--sweep-mid) 54%,
+    var(--sweep-shadow) 61%,
+    transparent 70%
+  );
+  filter: blur(22px);
+  animation: soft-light-primary 12s ease-in-out -3s infinite alternate;
+}
+
+/* Secondary counter-angled sheen at a slightly slower, offset phase. */
+.hero-soft-light::after {
+  background: linear-gradient(
+    74deg,
+    transparent 32%,
+    var(--sweep-secondary-mid) 44%,
+    var(--sweep-secondary-peak) 50%,
+    var(--sweep-secondary-mid) 56%,
+    transparent 68%
+  );
+  opacity: .72;
+  filter: blur(30px);
+  animation: soft-light-secondary 15.5s ease-in-out -7.2s infinite alternate-reverse;
+}
+
+[data-theme="light"] .hero-soft-light {
+  --sweep-ambient: rgb(156 165 178 / 24%);
+  --sweep-shadow: rgb(112 122 136 / 15%);
+  --sweep-mid: rgb(148 158 172 / 28%);
+  --sweep-highlight: rgb(255 255 255 / 92%);
+  --sweep-secondary-mid: rgb(138 148 162 / 22%);
+  --sweep-secondary-peak: rgb(245 248 252 / 78%);
+}
+
+/* Layer the radial mouse-follow glow cleanly over the moving sweep with a soft bottom fade. */
+.blueprint-hero::after {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+}
+
+[data-theme="light"] .blueprint-hero {
+  --hero-pointer-glow: rgb(100 112 126 / 13%);
+}
+
+[data-theme="dark"] .blueprint-hero {
+  --hero-pointer-glow: rgb(226 232 240 / 16%);
+}
+
+@keyframes soft-light-primary {
+  0% {
+    transform: translate3d(-32%, 1.5%, 0);
+    opacity: .78;
+  }
+  50% {
+    transform: translate3d(0%, 0%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(32%, -1.5%, 0);
+    opacity: .78;
+  }
+}
+
+@keyframes soft-light-secondary {
+  0% {
+    transform: translate3d(-28%, -1.5%, 0);
+    opacity: .52;
+  }
+  50% {
+    transform: translate3d(0%, 0%, 0);
+    opacity: .76;
+  }
+  100% {
+    transform: translate3d(28%, 1.5%, 0);
+    opacity: .52;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-soft-light::before {
+    filter: blur(18px);
+  }
+  .hero-soft-light::after {
+    filter: blur(24px);
+    opacity: .58;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-soft-light::before,
+  .hero-soft-light::after {
+    animation: none;
+    will-change: auto;
+  }
+  .hero-soft-light::before {
+    transform: translate3d(-4%, 0, 0);
+    opacity: .92;
+  }
+  .hero-soft-light::after {
+    transform: translate3d(8%, 0, 0);
+    opacity: .62;
+  }
+}

@@ -4,7 +4,7 @@ Jennifer Leigh S. Chio's developer portfolio, built with React and Vite. It uses
 
 ## Features
 
-- Animated monochrome aurora hero with an interactive 3D Rubik's Cube. The cube supports drag rotation, animates while idle, and has a static fallback when WebGL is unavailable.
+- Centered hero with a slow monochrome light sweep and subtle cursor-follow illumination.
 - Homepage sections for About, Development Approach, Experience, Education, Projects, a technology preview, Skills & Competencies, Seminars, and Contact.
 - Expandable workflow details, internship responsibilities, and academic experience.
 - Dedicated pages for SIKLAB, EAMS, and Elsewhere, with section navigation.
@@ -13,7 +13,7 @@ Jennifer Leigh S. Chio's developer portfolio, built with React and Vite. It uses
 
 ## Technology stack
 
-React, JavaScript, Vite, CSS, Tailwind CSS, Lucide React, Three.js, and React Three Fiber. The portfolio's page routing is handled in `src/App.jsx`.
+React, JavaScript, Vite, CSS, Tailwind CSS, and Lucide React. The portfolio's page routing is handled in `src/App.jsx`.
 
 ## Run locally
 
@@ -52,7 +52,7 @@ npm run build
 | `src/data/` | Profile, project, workflow, and technology content |
 | `src/styles/` | Layout, typography, theme, and animation styles |
 
-The main content sources are `src/data/content.js`, `src/data/v1Projects.js`, and `src/data/technologyLibrary.js`. The interactive cube is in `src/components/three/RubiksCube.jsx`.
+The main content sources are `src/data/content.js`, `src/data/v1Projects.js`, and `src/data/technologyLibrary.js`. The hero and its animated background are in `src/sections/BlueprintHero.jsx` and `src/styles/soft-light-sweep.css`.
 
 ## Development approach
 

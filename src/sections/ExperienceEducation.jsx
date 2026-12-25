@@ -7,7 +7,7 @@ const records = [
     id: 'bellevue', dates: 'December 2026 – Present', kind: 'Experience', ongoing: true,
     title: 'MIS Programming Intern', organization: 'The Bellevue Manila', field: 'Management Information Systems',
     description: 'Developing an internal QR-based attendance monitoring prototype while contributing to requirements analysis, technical documentation, and integration planning.',
-    detailLabel: 'Responsibilities', project: { label: 'Project highlight', name: 'Employee Attendance Monitoring System (EAMS)', support: 'View project details and technical contributions', href: '/projects/eams' },
+    detailLabel: 'Responsibilities', project: { label: 'Internship project', name: 'Employee Attendance Monitoring System (EAMS)', support: 'View project showcase', href: '/projects/eams' },
     details: [
       { icon: 'panels-top-left', title: 'Frontend Development', description: 'Developing responsive interfaces and role-based workspaces.' },
       { icon: 'scan-qr-code', title: 'Application Prototyping', description: 'Implementing QR-based attendance and monitoring workflows.' },
@@ -21,7 +21,7 @@ const records = [
     id: 'national-university', dates: '2023 – Present', kind: 'Education', ongoing: true,
     title: 'Bachelor of Science in Information Technology', organization: 'National University – Dasmariñas',
     field: 'Specialization in Mobile and Web Applications', description: 'Academic experience in application development, game systems, software integration, and testing.',
-    detailLabel: 'Academic Experience', project: { label: 'Capstone highlight', name: 'SIKLAB', support: 'View project details and development contributions', href: '/projects/siklab' },
+    detailLabel: 'Academic Experience', project: { label: 'Capstone project', name: 'SIKLAB', support: 'View project showcase', href: '/projects/siklab' },
     details: [
       { icon: 'code', title: 'Gameplay Development', description: 'Implemented gameplay mechanics and interactive features.' },
       { icon: 'messages-square', title: 'NPC Interactions & Dialogue', description: 'Developed character interactions and dialogue systems.' },

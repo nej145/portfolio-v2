@@ -79,25 +79,25 @@ export const developmentFocus = [
     id: 'primary-focus',
     icon: 'panels-top-left',
     title: 'Primary Focus',
-    description: 'Frontend development, web applications, responsive interfaces, and software prototyping.',
+    description: 'Frontend development, responsive web applications, and software prototyping.',
   },
   {
     id: 'additional-experience',
     icon: 'gamepad-2',
     title: 'Additional Experience',
-    description: 'Gameplay mechanics, game systems integration, and functional testing.',
+    description: 'Gameplay implementation, game systems integration, and functional testing.',
   },
   {
     id: 'currently-learning',
     icon: 'book-open',
     title: 'Currently Learning',
-    description: 'Backend development, API development, database integration, software architecture, and Docker.',
+    description: 'Backend development, APIs, databases, software architecture, and Docker.',
   },
   {
     id: 'career-interests',
     icon: 'compass',
     title: 'Career Interests',
-    description: 'Software development, game development, game testing, and quality assurance.',
+    description: 'Software development, game development, software testing, and quality assurance.',
   },
 ]
 export const skillGroups = [

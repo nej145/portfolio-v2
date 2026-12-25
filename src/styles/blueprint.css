@@ -7,34 +7,23 @@
 @media(min-width:701px) and (max-width:950px){.minimal-nav nav{gap:12px}.minimal-nav nav a{font-size:13px}.minimal-nav .header-actions{margin-left:10px}}
 .blueprint-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--bg);border:0;--spot-x:50%;--spot-y:50%;--spot-opacity:0}
 .blueprint-hero:before{display:none}
-.blueprint-hero:after{content:"";position:absolute;z-index:0;inset:0;background:radial-gradient(ellipse 33% 45% at var(--spot-x) var(--spot-y),#ffffff0e,transparent 78%);opacity:var(--spot-opacity);pointer-events:none}
-[data-theme="light"] .blueprint-hero:after{background:radial-gradient(ellipse 33% 45% at var(--spot-x) var(--spot-y),#0000000a,transparent 78%)}
-.blueprint-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.93fr);align-items:center;gap:clamp(26px,4.2vw,64px);min-height:530px;padding-block:44px 48px}
-.blueprint-hero-copy{min-width:0}
+.blueprint-hero:after{content:"";position:absolute;z-index:0;inset:0;background:radial-gradient(ellipse 31% 42% at var(--spot-x) var(--spot-y),var(--hero-pointer-glow),transparent 78%);opacity:var(--spot-opacity);pointer-events:none}
+.blueprint-hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:clamp(490px,68svh,640px);padding-block:72px 82px}
+.blueprint-hero-copy{width:min(100%,720px);min-width:0;text-align:center}
 .blueprint-figure,.directory-count{color:var(--muted);font:12px 'Geist Mono',monospace;letter-spacing:.06em}
-.blueprint-hero h1{max-width:610px;margin:24px 0 14px;font-size:clamp(44px,4.8vw,64px);font-weight:600;letter-spacing:-.065em;line-height:1.07}
+.blueprint-hero h1{max-width:720px;margin:24px auto 14px;font-size:clamp(44px,4.8vw,64px);font-weight:600;letter-spacing:-.065em;line-height:1.07}
 .blueprint-role{margin:0;color:var(--text);font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.35}
 .blueprint-specialty{margin:4px 0 0;color:var(--secondary);font-size:16.5px;font-weight:450;line-height:1.45}
-.blueprint-academic{display:flex;flex-direction:column;gap:2px;margin:6px 0 0}
+.blueprint-academic{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0 0}
 .blueprint-degree{color:var(--secondary);font-size:15.5px;font-weight:400;line-height:1.38}
 .blueprint-specialization{color:color-mix(in srgb,var(--text) 86%,var(--secondary));font-size:15.5px;font-weight:600;line-height:1.38}
-.blueprint-intro{max-width:565px;margin:15px 0 0;color:var(--secondary);font-size:17px;line-height:1.65}
-.blueprint-location{display:flex;align-items:center;gap:7px;margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.blueprint-intro{max-width:565px;margin:15px auto 0;color:var(--secondary);font-size:17px;line-height:1.65}
+.blueprint-location{display:flex;align-items:center;justify-content:center;gap:7px;margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
 .blueprint-location svg{flex:none}
-.blueprint-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.blueprint-hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
 .blueprint-hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:44px;padding:10px 16px;border:1px solid var(--text);border-radius:3px;background:var(--text);color:var(--bg);font-size:14px;font-weight:600;transition:background .2s,color .2s,transform .2s}
 .blueprint-hero-actions a+a{background:var(--surface);color:var(--text);border-color:var(--border)}
 .blueprint-hero-actions a:hover{transform:translateY(-2px);background:var(--secondary)}
-.blueprint-cube-bay{position:relative;min-width:0;min-height:440px;display:grid;place-items:center;will-change:transform}
-.blueprint-cube-bay:after{content:"";position:absolute;z-index:-1;left:25%;right:25%;bottom:34px;height:36px;border-radius:50%;background:radial-gradient(ellipse,#ffffff18,transparent 75%);filter:blur(16px);pointer-events:none}
-[data-theme="light"] .blueprint-cube-bay:after{background:radial-gradient(ellipse,#00000014,transparent 75%)}
-.blueprint-cube-loading{color:var(--muted);font:12px 'Geist Mono',monospace}
-.blueprint-cube-widget{width:100%;min-width:0;padding:8px 14px 12px;background:transparent}
-.blueprint-cube-stage{height:400px;touch-action:pan-y;background:transparent}
-.blueprint-cube-stage canvas{display:block;cursor:grab;touch-action:pan-y;background:transparent}
-.blueprint-cube-stage canvas:active{cursor:grabbing}
-.cube-instruction{min-height:17px;margin:8px 0 0;text-align:center;color:var(--muted);font-size:11px;line-height:1.5}
-.blueprint-cube-stage .cube-fallback{position:relative;inset:auto;width:100%;height:100%}
 .blueprint-ledger{padding-top:0;padding-bottom:44px}
 .blueprint-section{grid-template-columns:235px minmax(0,1fr);gap:24px;padding:30px 0 34px;scroll-margin-top:16px}
 .blueprint-section .ledger-label h2{font-size:14px;line-height:1.5}
@@ -112,9 +101,9 @@
 .directory-empty{margin:0;color:var(--muted);font-size:14px}
 @media(max-width:1120px){.how-build-stages{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}}
 @media(max-width:600px){.how-build-stages{grid-template-columns:1fr;gap:11px}.how-build-stage{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px}.how-build-stage-head{display:contents}.how-build-stage-number{grid-column:1;grid-row:1 / span 2}.how-build-stage-title{grid-column:2;grid-row:1}.how-build-stage-details{grid-column:2;grid-row:2}.how-build-stage-details p{margin-top:2px}}
-@media(max-width:900px){.blueprint-hero-inner{gap:22px}.blueprint-cube-bay{min-height:415px}.blueprint-section{grid-template-columns:195px minmax(0,1fr);padding:26px 0 30px}.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.container{width:calc(100% - 32px)}.minimal-nav nav a{font-size:15px}.blueprint-hero-inner{grid-template-columns:1fr;min-height:0;padding-block:40px 28px}.blueprint-hero h1{margin-top:12px}.blueprint-cube-bay{width:min(100%,490px);min-height:400px;margin:auto}.blueprint-ledger{padding-bottom:34px}.blueprint-section{display:block;padding:24px 0 28px}.blueprint-section .ledger-label{margin-bottom:13px}.about-focus-grid{grid-template-columns:1fr;gap:13px}.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.blueprint-section .ledger-stack-heading{display:flex;flex-wrap:wrap}}
-@media(max-width:560px){.blueprint-hero-inner{padding-top:32px}.blueprint-hero h1{font-size:44px}.blueprint-role{font-size:19px}.blueprint-specialty{font-size:15px}.blueprint-degree,.blueprint-specialization{font-size:14.5px}.blueprint-intro{margin-top:14px;font-size:16px}.blueprint-cube-bay{min-height:380px}.blueprint-cube-stage{height:345px}.about-how-build{padding-left:13px}.how-build-stages{grid-template-columns:1fr;gap:11px}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-item{font-size:13px}.blueprint-section .connect-tiles{grid-template-columns:1fr}.blueprint-section .ledger-stack-heading a{margin-top:6px}}
+@media(max-width:900px){.blueprint-hero-inner{min-height:clamp(470px,62svh,590px)}.blueprint-section{grid-template-columns:195px minmax(0,1fr);padding:26px 0 30px}.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.container{width:calc(100% - 32px)}.minimal-nav nav a{font-size:15px}.blueprint-hero-inner{min-height:0;padding-block:58px 66px}.blueprint-ledger{padding-bottom:34px}.blueprint-section{display:block;padding:24px 0 28px}.blueprint-section .ledger-label{margin-bottom:13px}.about-focus-grid{grid-template-columns:1fr;gap:13px}.directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.blueprint-section .ledger-stack-heading{display:flex;flex-wrap:wrap}}
+@media(max-width:560px){.blueprint-hero-inner{padding-block:48px 58px}.blueprint-hero h1{font-size:44px}.blueprint-role{font-size:19px}.blueprint-specialty{font-size:15px}.blueprint-degree,.blueprint-specialization{font-size:14.5px}.blueprint-intro{margin-top:14px;font-size:16px}.about-how-build{padding-left:13px}.how-build-stages{grid-template-columns:1fr;gap:11px}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-item{font-size:13px}.blueprint-section .connect-tiles{grid-template-columns:1fr}.blueprint-section .ledger-stack-heading a{margin-top:6px}}
 @media(max-width:380px){.blueprint-hero h1{font-size:39px}.how-build-stages{grid-template-columns:1fr;gap:9px}.directory-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.blueprint-hero-actions a:hover{transform:none}}
 
@@ -122,13 +111,13 @@
 .scroll-reveal.is-revealed{opacity:1;transform:none}
 .site-footer .footer-inner{font:12px Geist,Arial,sans-serif}
 .site-footer .footer-inner a{font-size:12px}
-@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.blueprint-hero:after{display:none}.blueprint-cube-bay{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}.blueprint-hero:after{display:none}}
 @media(prefers-reduced-motion:reduce){.how-build-stage-details,.how-build-feedback-details{transition:none}}
 
 .minimal-nav{background:var(--bg);backdrop-filter:none;transition:background .25s ease,backdrop-filter .25s ease,border-color .25s ease}
 .minimal-nav.is-scrolled{background:rgba(22,22,22,.84);backdrop-filter:blur(12px);border-color:var(--border)}
 [data-theme="light"] .minimal-nav.is-scrolled{background:rgba(246,246,244,.84)}
-@media(hover:none),(pointer:coarse){.blueprint-hero:after{display:none}.blueprint-cube-bay{will-change:auto}}
+@media(hover:none),(pointer:coarse){.blueprint-hero:after{display:none}}
 
 @media(prefers-reduced-motion:reduce){.directory-groups{animation:none}.directory-tab{transition:none}}
 
@@ -142,9 +131,6 @@
 @property --secondary{syntax:'<color>';inherits:true;initial-value:#b5b5b5}
 @property --muted{syntax:'<color>';inherits:true;initial-value:#929292}
 :root{--motion-hover:200ms;--motion-indicator:250ms;--motion-header:300ms;--motion-page:300ms;--motion-reveal:500ms;--motion-theme:0ms}
-.blueprint-hero:after{background:radial-gradient(ellipse 33% 45% at var(--spot-x) var(--spot-y),color-mix(in srgb,var(--text) 6%,transparent),transparent 78%)}
-[data-theme="light"] .blueprint-hero:after{background:radial-gradient(ellipse 33% 45% at var(--spot-x) var(--spot-y),color-mix(in srgb,var(--text) 6%,transparent),transparent 78%)}
-.blueprint-cube-bay:after,[data-theme="light"] .blueprint-cube-bay:after{background:radial-gradient(ellipse,color-mix(in srgb,var(--text) 9%,transparent),transparent 75%)}
 .minimal-nav,[data-theme="light"] .minimal-nav{background:transparent;border-color:transparent;backdrop-filter:none;transition:background-color var(--motion-header) ease,backdrop-filter var(--motion-header) ease,border-color var(--motion-header) ease}
 .minimal-nav.is-scrolled{background:rgba(22,22,22,.72);border-color:color-mix(in srgb,var(--border) 52%,transparent);backdrop-filter:blur(16px)}
 [data-theme="light"] .minimal-nav.is-scrolled{background:rgba(246,246,244,.76);border-color:color-mix(in srgb,var(--border) 52%,transparent)}

@@ -7,7 +7,7 @@ export const v1Projects = [
     status: "Undergraduate Capstone Project",
     organization: "National University – Dasmariñas",
     summary: "A collaborative 3D educational adventure game that combines historical-fiction storytelling, traditional Filipino minigames, and augmented reality experiences to explore Philippine history and culture.",
-    caseStudyIntro: "This section covers the project's background, technical contributions, and development experience.",
+    showcaseIntro: "An overview of my role, development contributions, team collaboration, and experiences throughout our capstone project.",
     title: "SIKLAB: An Interactive Adventure Game for Learning Philippine History and Culture Supported by Augmented Reality Experiences",
     subtitle: "An Interactive Adventure Game for Learning Philippine History and Culture Supported by Augmented Reality Experiences",
     date: "November 2025 – Present",
@@ -36,16 +36,15 @@ export const v1Projects = [
       ["gamepad-2", "Game Development", "Development tasks were distributed among team members, covering chapters, minigames, environments, and gameplay assets."],
       ["database", "Database & AR Development", "Teammates worked on the game's database and augmented reality functionality, supporting SIKLAB's technical and interactive features."],
       ["palette", "Art & Creative Development", "Teammates contributed to the game's creative direction through character design, storyboarding, visual design, background music, and trailer editing, helping shape SIKLAB's overall identity and atmosphere."],
-      ["file-text", "Research & Documentation", "Teammates conducted academic research, prepared the manuscript, and maintained supporting project documentation."],
-      ["book-open", "Historical Research & Interviews", "Teammates consulted historians and gathered historical insights to support the game's educational content."],
+      ["file-text", "Research & Documentation", "Teammates conducted academic and historical research, consulted historians, prepared the manuscript, and maintained supporting project documentation."],
       ["clipboard-list", "Project Management", "Teammates coordinated responsibilities, deliverables, and project progress throughout the capstone journey."],
     ],
     tags: ["Unity", "C#", "3D Game Development", "Gameplay Implementation", "Game Systems Integration", "Game Testing"],
     url: "https://larongsiklab.com",
     caseStudy: [
       { id: "overview", title: "Project Overview", paragraphs: [
-        "SIKLAB is a collaborative undergraduate capstone project at National University – Dasmariñas. Our team is developing a 3D educational adventure game that brings together historical-fiction storytelling, traditional Filipino minigames, and augmented reality experiences around Philippine history and culture.",
-        "Players move through connected chapters, interact with characters, and complete minigames and educational activities as part of the adventure.",
+        "SIKLAB is a collaborative undergraduate capstone project at National University – Dasmariñas.",
+        "Players progress through connected chapters, interact with characters, and complete traditional Filipino minigames, educational activities, and augmented reality experiences.",
       ] },
       { id: "purpose", title: "Purpose & Objectives", paragraphs: [
         "The concept grew from our team's shared interest in gaming and our recognition of gaps in our own knowledge of Philippine history and culture. We chose an adventure game format to explore those subjects through a story, character interactions, and familiar Filipino games.",
@@ -59,14 +58,13 @@ export const v1Projects = [
       ] },
       { id: "reflection", title: "Challenges & Personal Reflection", mindset: {
         quote: "“One step at a time.”",
-        caption: "Something I kept reminding myself throughout development.",
+        caption: "How I kept technical integration manageable.",
         paragraphs: [
-          "Working on SIKLAB taught me that I didn't have to figure everything out at once. Whenever there were multiple tasks or technical issues, I focused on what needed to be done first and worked through the rest gradually.",
+          "Working on SIKLAB taught me that I didn't have to figure everything out at once. Whenever multiple tasks or issues came up, I focused on what needed to be done first.",
         ],
       }, reflectionParagraphs: [
-          "Integrating separately developed scenes and features did not always work on the first attempt. Testing and debugging those connections taught me to be patient, communicate with my teammates, and adjust when something needed another approach.",
-        "SIKLAB gave me a better understanding of how a development project works as a whole, from planning and research to design, implementation, testing, documentation, and integration.",
-          "Everyone had their own responsibilities, and we worked together to bring the different parts of the project into one game.",
+        "Integrating separately developed scenes and features did not always go as planned. We also encountered misunderstandings along the way, which taught me the importance of communication, patience, and collaboration.",
+        "Through SIKLAB, I gained a better understanding of how different responsibilities and stages of development come together to produce a functioning game.",
       ] },
     ],
   },
@@ -81,6 +79,7 @@ export const v1Projects = [
     date: "December 2026 – Present",
     organization: "The Bellevue Manila",
     status: "In Development — Frontend Prototype",
+    showcaseIntro: "An overview of my assigned internship project, development responsibilities, contributions, and ongoing progress.",
     position: "MIS Programming Intern — The Bellevue Manila",
     role: "Employee Attendance Monitoring System Developer",
     headerDetails: [
@@ -92,7 +91,7 @@ export const v1Projects = [
     summary: "An internal QR-based attendance monitoring web application developed as part of my internship.",
     tags: ["React", "JavaScript", "Vite", "Tailwind CSS", "CSS", "React Router", "Lucide React", "jsQR"],
     details: [
-      ["panels-top-left", "Frontend & Role-Based Interfaces", "Developed responsive interfaces, reusable components, and role-based staff workspaces."],
+      ["panels-top-left", "Frontend & Role-Based Interfaces", "Developed responsive interfaces, reusable components, and staff workspaces with simulated role-based access."],
       ["scan-qr-code", "System Workflows & Prototyping", "Implemented prototype attendance workflows and client-side application functionality."],
       ["clipboard-list", "Requirements Analysis & Departmental Collaboration", "Presented prototype progress to MIS personnel and the Department Head, discussed requirements, proposed potential solutions, and refined workflows based on departmental feedback."],
       ["file-text", "Technical Documentation", "Prepared and maintained documentation covering system requirements, business rules, workflows, and development decisions."],
@@ -106,8 +105,8 @@ export const v1Projects = [
         "Development is guided by departmental requirements, existing business processes, and feedback from MIS personnel.",
       ] },
       { id: "scope", title: "Scope & Functionality", paragraphs: [
-        "EAMS is intended for personnel attendance monitoring and operates separately from existing payroll and official attendance processing.",
-        "The current frontend prototype demonstrates QR-based attendance recording, record management interfaces, staff workspaces, and reporting functionality using simulated data.",
+        "EAMS is designed for personnel attendance monitoring within an internal business environment.",
+        "The current frontend prototype demonstrates attendance monitoring interfaces, role-based staff workspaces, and reporting functionality using simulated data.",
       ] },
       { id: "contributions", title: "My Role & Contributions", heading: "Employee Attendance Monitoring System Developer", paragraphs: [
         "My responsibilities focus on frontend development, application prototyping, requirements analysis, technical documentation, and testing.",
@@ -117,8 +116,8 @@ export const v1Projects = [
       ] },
       { id: "status", title: "Current Progress & Next Steps", paragraphs: [
         "The project is currently in the frontend prototype stage, with ongoing refinement and requirements validation.",
-        "Alongside development, I am expanding my knowledge of backend development, APIs, database integration, and Docker in preparation for future implementation.",
-        "Further implementation remains subject to departmental approval and technical requirements.",
+        "Alongside development, I am expanding my knowledge of backend development, APIs, database integration, and Docker through a separate full-stack practice environment.",
+        "Future backend implementation and internal system integration remain subject to departmental approval and technical requirements.",
       ] },
     ],
     confidentialityNote: "Due to the internal nature of this project, detailed system information, internal workflows, source code, employee data, database structures, and application screenshots are not publicly disclosed.",
@@ -130,6 +129,7 @@ export const v1Projects = [
     tagline: "A little more about me, beyond the usual.",
     category: "Personal Website",
     status: "Ongoing Personal Project",
+    showcaseIntro: "A brief look at how a university activity evolved into an ongoing personal website.",
     role: "Frontend Developer",
     date: "August 2025 – Present",
     headerDetails: [
